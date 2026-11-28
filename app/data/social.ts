@@ -15,6 +15,7 @@ export interface ShopVideo {
 }
 
 export const VIDEOS: ShopVideo[] = [
+  { title: 'New stock alert', tiktokId: '7709870730032205108', cover: 'new-stock-alert.jpg', seconds: 30 },
   { title: 'Order going out', tiktokId: '7706279187899796756', cover: 'order-going-out.jpg', file: 'order-going-out.mp4', seconds: 50 },
   { title: 'Pack this order with me', tiktokId: '7706574537290288404', cover: 'pack-this-order.jpg', seconds: 55 },
   { title: 'Rascals nappies', tiktokId: '7704065447435570453', cover: 'rascals-nappies.jpg', seconds: 17 },
