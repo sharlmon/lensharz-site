@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild every 6 hours so new products get their own pre-rendered page (prices refresh live anyway).
+  schedule:
+    - cron: '17 */6 * * *'
 permissions:
   contents: read
   pages: write
@@ -15,19 +18,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-      - run: npm ci
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - name: Build the static site
         env:
           NUXT_APP_BASE_URL: ${{ vars.SITE_BASE_PATH || '/lensharz-site/' }}
           NUXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://sharlmon.github.io/lensharz-site' }}
           NUXT_PUBLIC_WHATSAPP_NUMBER: ${{ vars.WHATSAPP_NUMBER }}
-        run: npx nuxt generate
-      # GitHub Pages serves 404.html for any address it does not know; the app then shows the right page.
-      - run: cp .output/public/index.html .output/public/404.html && touch .output/public/.nojekyll
+        run: pnpm exec nuxt generate
+      # GitHub Pages serves 404.html for any address it does not know; 200.html is the app shell,
+      # which then shows the right page (for example a product added since the last build).
+      - run: cp .output/public/200.html .output/public/404.html && touch .output/public/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .output/public

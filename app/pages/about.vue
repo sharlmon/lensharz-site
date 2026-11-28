@@ -8,7 +8,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
 </script>
 
 <template>
-  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
     <div class="grid gap-10 md:grid-cols-[1.1fr_1fr] md:items-center">
       <div>
         <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">Visit us</p>
@@ -23,7 +23,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
             <dt
               class="grid size-11 shrink-0 place-items-center rounded-full bg-gold-soft text-gold-deep"
             >
-              <UIcon name="i-lucide-map-pin" class="size-5" /><span class="sr-only">Address</span>
+              <Icon name="i-lucide-map-pin" class="size-5" /><span class="sr-only">Address</span>
             </dt>
             <dd class="pt-2.5 text-ink">{{ SHOP.address }}</dd>
           </div>
@@ -31,7 +31,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
             <dt
               class="grid size-11 shrink-0 place-items-center rounded-full bg-gold-soft text-gold-deep"
             >
-              <UIcon name="i-lucide-message-circle" class="size-5" /><span class="sr-only"
+              <Icon name="i-lucide-message-circle" class="size-5" /><span class="sr-only"
                 >WhatsApp</span
               >
             </dt>
@@ -49,13 +49,13 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
           </div>
         </dl>
       </div>
-      <div class="rounded-[2rem] bg-sage p-10 text-center">
+      <div class="rounded-2xl bg-sage p-8 text-center">
         <img
           :src="asset('brands/lensharz-logo-v1-320.webp')"
           alt="Lensharz logo"
           width="200"
           height="200"
-          class="mx-auto size-48 rounded-full"
+          class="mx-auto size-40 rounded-full"
         />
         <p class="mt-6 font-display text-2xl text-sage-deep">Chosen with care in Nairobi</p>
       </div>

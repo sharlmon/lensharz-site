@@ -1,44 +1,43 @@
 <script setup lang="ts">
 import type { ProductCard as Card } from '~/utils/types'
 
-const props = defineProps<{ product: Card }>()
+const props = defineProps<{ product: Card; eager?: boolean }>()
 const price = computed(() => {
   const { minimum, maximum } = props.product.price_range
-  return minimum.amount === maximum.amount
-    ? formatKes(minimum.amount)
-    : `From ${formatKes(minimum.amount)}`
+  return minimum.amount === maximum.amount ? formatKes(minimum.amount) : `From ${formatKes(minimum.amount)}`
 })
-const tint = computed(() =>
-  props.product.category?.handle === 'beauty-personal-care' ? 'bg-blush' : 'bg-sage'
-)
+const isBeauty = computed(() => props.product.category?.handle === 'beauty-personal-care')
 </script>
 
 <template>
   <NuxtLink
     :to="`/products/${product.handle}`"
-    class="group flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-line transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(43,36,32,0.45)]"
+    class="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-line transition hover:ring-gold/60 hover:shadow-[0_12px_28px_-18px_rgba(43,36,32,0.45)]"
   >
-    <div :class="['relative aspect-square overflow-hidden p-5', tint]">
+    <div class="relative aspect-square bg-white p-3">
       <img
         v-if="product.thumbnail"
-        :src="product.thumbnail.url"
+        :src="resized(product.thumbnail.url, 320)"
+        :srcset="srcset(product.thumbnail.url, 320)"
         :alt="product.thumbnail.alt ?? product.title"
-        width="480"
-        height="480"
-        loading="lazy"
-        class="size-full object-contain mix-blend-multiply transition duration-500 group-hover:scale-[1.04]"
+        width="320"
+        height="320"
+        :loading="eager ? 'eager' : 'lazy'"
+        decoding="async"
+        class="size-full object-contain transition duration-300 group-hover:scale-[1.03]"
       />
       <span
         v-if="product.availability === 'out_of_stock'"
-        class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink-soft"
+        class="absolute left-2 top-2 rounded-full bg-ink/80 px-2.5 py-0.5 text-[11px] font-semibold text-white"
         >Sold out</span
       >
     </div>
-    <div class="flex flex-1 flex-col gap-2 p-4 sm:p-5">
-      <h3 class="line-clamp-2 font-sans text-sm font-medium leading-snug text-ink sm:text-[15px]">
-        {{ product.title }}
-      </h3>
-      <p class="mt-auto font-display text-lg font-semibold text-gold-deep">{{ price }}</p>
+    <div class="flex flex-1 flex-col gap-1 border-t border-line/70 px-3 pb-3 pt-2.5">
+      <p :class="['text-[10px] font-semibold uppercase tracking-[0.14em]', isBeauty ? 'text-blush-deep' : 'text-sage-deep']">
+        {{ isBeauty ? 'Beauty' : 'Baby' }}
+      </p>
+      <h3 class="line-clamp-2 font-sans text-[13px] font-medium leading-snug text-ink sm:text-sm">{{ product.title }}</h3>
+      <p class="mt-auto pt-1 text-[15px] font-semibold text-gold-deep">{{ price }}</p>
     </div>
   </NuxtLink>
 </template>

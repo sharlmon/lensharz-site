@@ -9,7 +9,7 @@ defineProps<{ items: ReadonlyArray<{ question: string; answer: string }> }>()
         class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-medium text-ink [&::-webkit-details-marker]:hidden"
       >
         <span>{{ item.question }}</span>
-        <UIcon
+        <Icon
           name="i-lucide-plus"
           class="size-5 shrink-0 text-gold-deep transition-transform group-open:rotate-45"
         />

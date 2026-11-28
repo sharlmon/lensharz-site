@@ -20,8 +20,8 @@ const sort = computed(() =>
     : 'newest'
 )
 
-const { data: filters } = await useAsyncData(`filters-${props.category}`, () => getFilters(props.category))
-const { data: page, status } = await useAsyncData(
+const { data: filters } = await useLiveData(`filters-${props.category}`, () => getFilters(props.category))
+const { data: page, status } = await useLiveData(
   () => `list-${props.category}-${brand.value ?? ''}-${sort.value}`,
   () => searchCatalogue({ category: props.category, brand: brand.value, sort: sort.value, limit: 24 })
 )
@@ -67,22 +67,22 @@ const toneClasses = computed(() =>
 <template>
   <div>
     <section :class="['border-b border-line', tone === 'sage' ? 'bg-sage/60' : 'bg-blush/60']">
-      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
         <p
           :class="[
-            'text-xs font-semibold uppercase tracking-[0.2em]',
+            'text-[11px] font-semibold uppercase tracking-[0.2em]',
             tone === 'sage' ? 'text-sage-deep' : 'text-blush-deep'
           ]"
         >
           {{ eyebrow }}
         </p>
-        <h1 class="mt-3 text-4xl text-ink sm:text-5xl">{{ title }}</h1>
-        <p class="mt-4 max-w-xl text-ink-soft">{{ intro }}</p>
+        <h1 class="mt-1.5 text-3xl text-ink sm:text-4xl">{{ title }}</h1>
+        <p class="mt-2 max-w-xl text-[15px] text-ink-soft">{{ intro }}</p>
       </div>
     </section>
 
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div
           class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
           role="group"
@@ -91,7 +91,7 @@ const toneClasses = computed(() =>
           <button
             type="button"
             :class="[
-              'shrink-0 rounded-full px-4 py-2 text-sm font-medium ring-1 transition',
+              'shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ring-1 transition',
               !brand
                 ? `${toneClasses} ring-transparent`
                 : 'bg-white text-ink-soft ring-line hover:ring-gold'
@@ -106,7 +106,7 @@ const toneClasses = computed(() =>
             :key="item.value"
             type="button"
             :class="[
-              'shrink-0 rounded-full px-4 py-2 text-sm font-medium ring-1 transition',
+              'shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ring-1 transition',
               brand === item.value
                 ? `${toneClasses} ring-transparent`
                 : 'bg-white text-ink-soft ring-line hover:ring-gold'
@@ -121,7 +121,7 @@ const toneClasses = computed(() =>
           Sort
           <select
             :value="sort"
-            class="min-h-11 rounded-full border-0 bg-white px-4 text-sm text-ink ring-1 ring-line"
+            class="min-h-10 rounded-full border-0 bg-white px-4 text-sm text-ink ring-1 ring-line"
             @change="
               setQuery({
                 sort:
@@ -138,20 +138,20 @@ const toneClasses = computed(() =>
         </label>
       </div>
 
-      <p v-if="status === 'error'" class="py-16 text-center text-ink-soft">
+      <p v-if="status === 'error'" class="py-10 text-center text-ink-soft">
         We could not load the products. Please try again shortly.
       </p>
       <p
         v-else-if="!products.length && status !== 'pending'"
-        class="py-16 text-center text-ink-soft"
+        class="py-10 text-center text-ink-soft"
       >
         No products here yet.
       </p>
-      <div v-else class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+      <div v-else class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <ProductCard v-for="product in products" :key="product.id" :product="product" />
       </div>
 
-      <div v-if="cursor" class="mt-10 text-center">
+      <div v-if="cursor" class="mt-6 text-center">
         <button
           type="button"
           class="min-h-12 rounded-full bg-white px-8 text-sm font-semibold text-ink ring-1 ring-line hover:ring-gold disabled:opacity-60"

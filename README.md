@@ -2,8 +2,9 @@
 
 The website of Lensharz, the baby and beauty shop at Revlon Plaza, 2nd floor, Nairobi (part of Hodari Stores).
 
-- **Live products:** products, prices and stock load in the browser from the Hodari catalogue API (`https://hodaristores.uk/api/v1/catalog/...`), the same backend as hodaristores.uk. Only the `baby-kids` and `beauty-personal-care` categories are shown.
+- **Fast and live:** pages are pre-rendered at build time (every push and every 6 hours), then products, prices and stock refresh in the browser from the Hodari catalogue API (`https://hodaristores.uk/api/v1/catalog/...`), the same backend as hodaristores.uk. Only the `baby-kids` and `beauty-personal-care` categories are shown.
 - **Orders:** the bag sends one WhatsApp message to the Lensharz number, with titles and prices read fresh from the catalogue.
+- **Images:** product photos are resized to sharp WebP by the Hodari image service (1x and 2x).
 - **Hosting:** GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main`.
 
 ## Settings (repository variables)
@@ -19,6 +20,6 @@ When `lensharz.shop` is ready: add it as the Pages custom domain, set `SITE_BASE
 ## Local work
 
 ```bash
-npm ci
-npm run dev   # http://localhost:3300, catalogue calls are forwarded to the live API
+pnpm install
+pnpm dev   # http://localhost:3300, catalogue calls are forwarded to the live API
 ```

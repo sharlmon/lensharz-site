@@ -5,7 +5,7 @@ const route = useRoute()
 const router = useRouter()
 const term = ref(typeof route.query.q === 'string' ? route.query.q : '')
 const q = computed(() => (typeof route.query.q === 'string' ? route.query.q.trim() : ''))
-const { data, status } = await useAsyncData(
+const { data, status } = await useLiveData(
   () => `search-${q.value}`,
   () => (q.value ? searchCatalogue({ q: q.value, limit: 24 }) : Promise.resolve(null))
 )
@@ -13,8 +13,8 @@ const submit = () => router.replace({ query: term.value.trim() ? { q: term.value
 </script>
 
 <template>
-  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-    <h1 class="text-4xl text-ink">Search</h1>
+  <div class="mx-auto max-w-6xl px-4 py-7 sm:px-6">
+    <h1 class="text-3xl text-ink">Search</h1>
     <form class="mt-6 flex max-w-xl gap-2" role="search" @submit.prevent="submit">
       <label for="q" class="sr-only">Search Lensharz</label>
       <input
@@ -35,7 +35,7 @@ const submit = () => router.replace({ query: term.value.trim() ? { q: term.value
     <p v-if="q && status !== 'pending'" class="mt-8 text-sm text-ink-soft">
       {{ data?.items.length ?? 0 }} result{{ data?.items.length === 1 ? '' : 's' }} for "{{ q }}"
     </p>
-    <div v-if="data?.items.length" class="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+    <div v-if="data?.items.length" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
       <ProductCard v-for="product in data.items" :key="product.id" :product="product" />
     </div>
     <p v-else-if="q && status !== 'pending'" class="mt-6 text-ink-soft">

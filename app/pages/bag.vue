@@ -25,12 +25,12 @@ const send = async () => {
 </script>
 
 <template>
-  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-    <h1 class="text-4xl text-ink">Your bag</h1>
+  <div class="mx-auto max-w-3xl px-4 py-7 sm:px-6">
+    <h1 class="text-3xl text-ink">Your bag</h1>
     <ClientOnly>
       <div
         v-if="!lines.length"
-        class="mt-10 rounded-[2rem] bg-white p-10 text-center ring-1 ring-line"
+        class="mt-6 rounded-2xl bg-white p-8 text-center ring-1 ring-line"
       >
         <p class="text-ink-soft">Your bag is empty.</p>
         <div class="mt-6 flex justify-center gap-3">
@@ -46,8 +46,8 @@ const send = async () => {
           >
         </div>
       </div>
-      <div v-else class="mt-8">
-        <ul class="divide-y divide-line rounded-[2rem] bg-white px-5 ring-1 ring-line">
+      <div v-else class="mt-5">
+        <ul class="divide-y divide-line rounded-2xl bg-white px-4 ring-1 ring-line">
           <li v-for="line in lines" :key="line.variantId" class="flex gap-4 py-5">
             <NuxtLink
               :to="`/products/${line.handle}`"
@@ -55,11 +55,11 @@ const send = async () => {
             >
               <img
                 v-if="line.image"
-                :src="line.image"
+                :src="resized(line.image, 160)"
                 alt=""
                 width="160"
                 height="160"
-                class="size-full object-contain mix-blend-multiply"
+                class="size-full object-contain"
               />
             </NuxtLink>
             <div class="flex min-w-0 flex-1 flex-col">
@@ -78,7 +78,7 @@ const send = async () => {
                   :aria-label="`One fewer ${line.title}`"
                   @click="setQuantity(line.variantId, line.quantity - 1)"
                 >
-                  <UIcon name="i-lucide-minus" class="size-4" />
+                  <Icon name="i-lucide-minus" class="size-4" />
                 </button>
                 <span class="w-6 text-center text-sm" aria-live="polite">{{ line.quantity }}</span>
                 <button
@@ -87,7 +87,7 @@ const send = async () => {
                   :aria-label="`One more ${line.title}`"
                   @click="setQuantity(line.variantId, line.quantity + 1)"
                 >
-                  <UIcon name="i-lucide-plus" class="size-4" />
+                  <Icon name="i-lucide-plus" class="size-4" />
                 </button>
                 <button
                   type="button"
@@ -110,7 +110,7 @@ const send = async () => {
           class="mt-6 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[#1f7a4d] text-base font-semibold text-white hover:brightness-110 disabled:opacity-60"
           @click="send"
         >
-          <UIcon name="i-lucide-message-circle" class="size-5" /> Send order on WhatsApp
+          <Icon name="i-lucide-message-circle" class="size-5" /> Send order on WhatsApp
         </button>
         <p v-if="error" class="mt-3 text-sm text-blush-deep" role="alert">{{ error }}</p>
         <p class="mt-4 text-center text-xs text-ink-soft">

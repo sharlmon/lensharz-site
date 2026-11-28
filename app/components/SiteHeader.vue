@@ -15,7 +15,7 @@ const links = [
 
 <template>
   <header class="sticky top-0 z-40 border-b border-line bg-cream/90 backdrop-blur">
-    <div class="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:h-20 sm:px-6">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:h-16 sm:px-6">
       <button
         type="button"
         class="-ml-2 grid size-11 place-items-center rounded-full text-ink md:hidden"
@@ -23,7 +23,7 @@ const links = [
         aria-label="Menu"
         @click="open = !open"
       >
-        <UIcon :name="open ? 'i-lucide-x' : 'i-lucide-menu'" class="size-6" />
+        <Icon :name="open ? 'i-lucide-x' : 'i-lucide-menu'" class="size-6" />
       </button>
       <NuxtLink to="/" class="flex items-center gap-3" aria-label="Lensharz home">
         <img
@@ -31,11 +31,11 @@ const links = [
           alt=""
           width="44"
           height="44"
-          class="size-10 rounded-full sm:size-11"
+          class="size-9 rounded-full sm:size-10"
         />
-        <span class="font-display text-2xl font-semibold tracking-tight text-ink">Lensharz</span>
+        <span class="font-display text-xl font-semibold sm:text-2xl tracking-tight text-ink">Lensharz</span>
       </NuxtLink>
-      <nav class="ml-8 hidden gap-1 md:flex" aria-label="Main">
+      <nav class="ml-6 hidden gap-1 md:flex" aria-label="Main">
         <NuxtLink
           v-for="link in links"
           :key="link.to"
@@ -51,14 +51,14 @@ const links = [
           class="grid size-11 place-items-center rounded-full text-ink hover:bg-cream-deep"
           aria-label="Search"
         >
-          <UIcon name="i-lucide-search" class="size-5" />
+          <Icon name="i-lucide-search" class="size-5" />
         </NuxtLink>
         <NuxtLink
           to="/bag"
           class="relative grid size-11 place-items-center rounded-full text-ink hover:bg-cream-deep"
           :aria-label="`Bag, ${count} items`"
         >
-          <UIcon name="i-lucide-shopping-bag" class="size-5" />
+          <Icon name="i-lucide-shopping-bag" class="size-5" />
           <ClientOnly>
             <span
               v-if="count"

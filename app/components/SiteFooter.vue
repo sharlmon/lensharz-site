@@ -3,8 +3,8 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
 </script>
 
 <template>
-  <footer class="mt-24 bg-ink text-cream">
-    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-3 sm:px-6">
+  <footer class="mt-14 bg-ink text-cream">
+    <div class="mx-auto grid max-w-6xl gap-7 px-4 py-9 sm:grid-cols-3 sm:px-6">
       <div>
         <p class="font-display text-2xl">Lensharz</p>
         <p class="mt-3 max-w-xs text-sm leading-6 text-cream/75">
@@ -33,12 +33,12 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
           rel="noopener"
           class="mt-3 inline-flex items-center gap-2 text-sm font-semibold hover:text-gold-soft"
         >
-          <UIcon name="i-lucide-message-circle" class="size-4" /> Chat on WhatsApp
+          <Icon name="i-lucide-message-circle" class="size-4" /> Chat on WhatsApp
         </a>
       </div>
     </div>
     <div class="border-t border-cream/10">
-      <p class="mx-auto max-w-6xl px-4 py-5 text-xs text-cream/60 sm:px-6">
+      <p class="mx-auto max-w-6xl px-4 py-4 text-xs text-cream/60 sm:px-6">
         © {{ new Date().getFullYear() }} Lensharz, part of {{ SHOP.partOf }}. Prices in Kenyan
         shillings.
       </p>

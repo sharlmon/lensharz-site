@@ -2,7 +2,7 @@
 
 const route = useRoute()
 const handle = String(route.params.handle)
-const { data: product } = await useAsyncData(`product-${handle}`, () => getProduct(handle))
+const { data: product } = await useLiveData(`product-${handle}`, () => getProduct(handle))
 if (!product.value) {
   throw createError({ statusCode: 404, statusMessage: 'Product not found', fatal: true })
 }
@@ -13,9 +13,9 @@ const images = computed(() => (p.images.length ? p.images : p.thumbnail ? [p.thu
 const active = ref(0)
 const variantId = ref(p.variants.find(v => v.available)?.id ?? p.variants[0]!.id)
 const variant = computed(() => p.variants.find(v => v.id === variantId.value)!)
-const showVariants = computed(() => p.variants.length > 1 || p.variants[0]!.title !== 'Default')
+const showVariants = computed(() => p.variants.length > 1)
 
-const { data: related } = await useAsyncData(`related-${handle}`, () =>
+const { data: related } = await useLiveData(`related-${handle}`, () =>
   searchCatalogue({ category: isLensharzCategory(p.category?.handle) ? p.category.handle : 'baby-kids', limit: 5 })
 )
 const relatedItems = computed(() =>
@@ -79,7 +79,7 @@ useSeoMeta({
 
 <template>
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <nav class="flex flex-wrap gap-2 py-5 text-sm text-ink-soft" aria-label="Breadcrumb">
+    <nav class="flex flex-wrap gap-2 py-3 text-sm text-ink-soft" aria-label="Breadcrumb">
       <NuxtLink to="/" class="hover:text-ink">Home</NuxtLink>
       <span aria-hidden="true">/</span>
       <NuxtLink :to="categoryPath(p.category?.handle)" class="hover:text-ink">{{
@@ -87,22 +87,19 @@ useSeoMeta({
       }}</NuxtLink>
     </nav>
 
-    <div class="grid gap-10 md:grid-cols-2 md:gap-14">
+    <div class="grid gap-6 md:grid-cols-[1fr_1.05fr] md:gap-10">
       <!-- Gallery -->
-      <div class="md:sticky md:top-28 md:self-start">
-        <div
-          :class="[
-            'aspect-square overflow-hidden rounded-[2rem] p-8',
-            isBeauty ? 'bg-blush' : 'bg-sage'
-          ]"
-        >
+      <div class="md:sticky md:top-20 md:self-start">
+        <div class="aspect-square overflow-hidden rounded-2xl bg-white p-5 ring-1 ring-line">
           <img
             v-if="images[active]"
-            :src="images[active]!.url"
+            :src="resized(images[active]!.url, 640)"
+            :srcset="srcset(images[active]!.url, 640)"
+            fetchpriority="high"
             :alt="images[active]!.alt ?? p.title"
             width="800"
             height="800"
-            class="size-full object-contain mix-blend-multiply"
+            class="size-full object-contain"
           />
         </div>
         <div v-if="images.length > 1" class="mt-4 flex gap-3">
@@ -138,8 +135,8 @@ useSeoMeta({
         >
           {{ isBeauty ? 'Beauty and Personal Care' : 'Baby & Kids' }}
         </p>
-        <h1 class="mt-3 text-3xl leading-tight text-ink sm:text-4xl">{{ p.title }}</h1>
-        <p class="mt-5 font-display text-3xl font-semibold text-gold-deep">
+        <h1 class="mt-2 text-2xl leading-tight text-ink sm:text-[2rem]">{{ p.title }}</h1>
+        <p class="mt-3 text-2xl font-semibold text-gold-deep">
           {{ formatKes(variant.price.amount) }}
         </p>
         <p
@@ -153,7 +150,7 @@ useSeoMeta({
           {{ variant.available ? 'In stock' : 'Sold out' }}
         </p>
 
-        <div v-if="showVariants" class="mt-8">
+        <div v-if="showVariants" class="mt-5">
           <p class="text-sm font-medium text-ink">Size</p>
           <div class="mt-3 flex flex-wrap gap-2">
             <button
@@ -175,23 +172,23 @@ useSeoMeta({
           </div>
         </div>
 
-        <div class="mt-8 grid gap-3 sm:grid-cols-2">
+        <div class="mt-5 grid gap-2.5 sm:grid-cols-2">
           <button
             type="button"
             :disabled="!variant.available"
-            class="inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-cream transition hover:bg-gold-deep disabled:opacity-50"
+            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream transition hover:bg-gold-deep disabled:opacity-50"
             @click="addToBag"
           >
-            <UIcon :name="added ? 'i-lucide-check' : 'i-lucide-shopping-bag'" class="size-4" />
+            <Icon :name="added ? 'i-lucide-check' : 'i-lucide-shopping-bag'" class="size-4" />
             {{ added ? 'Added to bag' : 'Add to bag' }}
           </button>
           <button
             type="button"
             :disabled="!variant.available || ordering"
-            class="inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-[#1f7a4d] px-6 py-3.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
+            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#1f7a4d] px-6 py-3 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
             @click="orderOnWhatsApp"
           >
-            <UIcon name="i-lucide-message-circle" class="size-4" /> Order on WhatsApp
+            <Icon name="i-lucide-message-circle" class="size-4" /> Order on WhatsApp
           </button>
         </div>
         <p v-if="added" class="mt-3 text-sm text-ink-soft">
@@ -208,8 +205,8 @@ useSeoMeta({
           WhatsApp.
         </p>
 
-        <div v-if="p.description" class="mt-10 border-t border-line pt-8">
-          <h2 class="text-xl text-ink">About this product</h2>
+        <div v-if="p.description" class="mt-6 border-t border-line pt-5">
+          <h2 class="text-lg text-ink">About this product</h2>
           <p class="mt-3 whitespace-pre-line text-sm leading-7 text-ink-soft">
             {{ p.description }}
           </p>
@@ -217,39 +214,39 @@ useSeoMeta({
 
         <dl
           v-if="p.facts?.specs.length"
-          class="mt-8 divide-y divide-line rounded-3xl bg-white px-5 ring-1 ring-line"
+          class="mt-5 divide-y divide-line rounded-2xl bg-white px-4 ring-1 ring-line"
         >
           <div
             v-for="spec in p.facts.specs"
             :key="spec.label"
-            class="grid grid-cols-[8rem_1fr] gap-4 py-3.5 text-sm"
+            class="grid grid-cols-[7.5rem_1fr] gap-3 py-2.5 text-sm"
           >
             <dt class="text-ink-soft">{{ spec.label }}</dt>
             <dd class="font-medium text-ink">{{ spec.value }}</dd>
           </div>
         </dl>
 
-        <div v-for="list in p.facts?.lists ?? []" :key="list.title" class="mt-8">
+        <div v-for="list in p.facts?.lists ?? []" :key="list.title" class="mt-5">
           <h3 class="text-base font-semibold text-ink">{{ list.title }}</h3>
-          <ul class="mt-3 space-y-2 text-sm text-ink-soft">
+          <ul class="mt-2 space-y-1.5 text-sm text-ink-soft">
             <li v-for="item in list.items" :key="item" class="flex gap-2">
-              <UIcon name="i-lucide-check" class="mt-0.5 size-4 shrink-0 text-gold-deep" />{{
+              <Icon name="i-lucide-check" class="mt-0.5 size-4 shrink-0 text-gold-deep" />{{
                 item
               }}
             </li>
           </ul>
         </div>
 
-        <div class="mt-10">
-          <h2 class="text-xl text-ink">Quick answers</h2>
+        <div class="mt-6">
+          <h2 class="text-lg text-ink">Quick answers</h2>
           <div class="mt-4"><FaqAccordion :items="answers" /></div>
         </div>
       </div>
     </div>
 
-    <section v-if="relatedItems.length" class="mt-20">
-      <h2 class="text-3xl text-ink">You may also like</h2>
-      <div class="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+    <section v-if="relatedItems.length" class="mt-12">
+      <h2 class="text-2xl text-ink">You may also like</h2>
+      <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <ProductCard v-for="item in relatedItems" :key="item.id" :product="item" />
       </div>
     </section>

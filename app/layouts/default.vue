@@ -19,10 +19,10 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
       :href="contact.whatsapp_url"
       target="_blank"
       rel="noopener"
-      class="fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-[#1f7a4d] text-white shadow-lg ring-4 ring-white/70 transition hover:scale-105"
+      class="fixed bottom-4 right-4 z-40 grid size-13 place-items-center rounded-full bg-[#1f7a4d] text-white shadow-lg ring-4 ring-white/70 transition hover:scale-105"
       aria-label="Chat with Lensharz on WhatsApp"
     >
-      <UIcon name="i-lucide-message-circle" class="size-7" />
+      <Icon name="message-circle" class="size-6" />
     </a>
   </div>
 </template>
