@@ -20,10 +20,10 @@ onBeforeUnmount(() => clearTimeout(timer))
       :href="`https://www.tiktok.com/@${TIKTOK_HANDLE}`"
       target="_blank"
       rel="noopener"
-      class="fixed bottom-[5.25rem] right-4 z-40 grid size-13 place-items-center rounded-full bg-black text-white shadow-lg ring-4 ring-white transition hover:scale-105"
+      class="group fixed bottom-[5.25rem] right-4 z-40 grid size-13 place-items-center rounded-full bg-black text-white shadow-lg ring-4 ring-white transition hover:scale-105"
       aria-label="Follow Lensharz on TikTok"
-      title="Follow us on TikTok"
     >
+      <HoverLabel text="Follow us" />
       <Icon name="tiktok" class="size-6" />
     </a>
   </Transition>
