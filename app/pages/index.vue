@@ -123,7 +123,7 @@ const faq = [
         <NuxtLink to="/baby" class="shrink-0 text-sm font-semibold text-gold-deep hover:text-ink">See all →</NuxtLink>
       </div>
       <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        <ProductCard v-for="(product, i) in baby.items" :key="product.id" :product="product" :eager="i < 2" />
+        <ProductCard v-for="(product, i) in baby.items" :key="product.id" :product="product" :eager="i < 5" />
       </div>
     </section>
 
