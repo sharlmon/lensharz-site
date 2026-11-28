@@ -2,6 +2,7 @@ export const SHOP = {
   name: 'Lensharz',
   address: 'Revlon Plaza, 2nd floor, Nairobi',
   partOf: 'Hodari Stores',
+  phone: { display: '0720 870 431', href: 'tel:+254720870431' },
   socials: [
     { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/lensharzbeautyproducts3' },
     { name: 'TikTok', icon: 'tiktok', url: 'https://www.tiktok.com/@lenshazbeautyproducts' }

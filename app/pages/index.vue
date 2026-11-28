@@ -161,6 +161,12 @@ const faq = [
         <ShopMap height="h-48" :zoom="16" still="map-revlon-plaza-z16.webp" :directions="false" />
         <div class="flex flex-wrap gap-2.5">
           <a
+            :href="SHOP.phone.href"
+            class="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-cream ring-1 ring-cream/30 hover:ring-cream/70"
+          >
+            <Icon name="phone" class="size-4" /> {{ SHOP.phone.display }}
+          </a>
+          <a
             :href="SHOP.mapsUrl"
             target="_blank"
             rel="noopener"

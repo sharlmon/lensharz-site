@@ -13,7 +13,10 @@ const contact = computed(() => contactLink())
       <slot />
     </div>
     <div class="mt-8 flex flex-wrap items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-line">
-      <p class="text-sm text-ink">Questions? Our team answers on WhatsApp.</p>
+      <p class="text-sm text-ink">
+        Questions? WhatsApp us or call
+        <a :href="SHOP.phone.href" class="font-semibold underline decoration-gold underline-offset-4">{{ SHOP.phone.display }}</a>.
+      </p>
       <a
         v-if="contact"
         :href="contact"

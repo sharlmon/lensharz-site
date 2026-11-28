@@ -47,6 +47,9 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
           Visit or message us
         </p>
         <p class="mt-4 text-sm leading-6">{{ SHOP.address }}</p>
+        <a :href="SHOP.phone.href" class="mt-3 flex w-fit items-center gap-2 text-sm font-semibold hover:text-gold-soft">
+          <Icon name="phone" class="size-4" /> {{ SHOP.phone.display }}
+        </a>
         <a
           v-if="contact?.whatsapp_url"
           :href="contact.whatsapp_url"

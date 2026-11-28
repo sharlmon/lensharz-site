@@ -17,7 +17,7 @@ const send = async () => {
     error.value =
       e instanceof Error && e.message === 'unavailable'
         ? 'One of the products is no longer available. Please remove it and try again.'
-        : 'WhatsApp ordering is not available right now. Please visit or call the shop.'
+        : 'WhatsApp ordering is not available right now. Please call us on 0720 870 431.'
   } finally {
     sending.value = false
   }

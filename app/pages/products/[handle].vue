@@ -47,7 +47,7 @@ const orderOnWhatsApp = async () => {
     window.open(link, '_blank', 'noopener')
   } catch {
     orderError.value =
-      'WhatsApp ordering is not available right now. Please call or visit the shop.'
+      'WhatsApp ordering is not available right now. Please call us on 0720 870 431.'
   } finally {
     ordering.value = false
   }

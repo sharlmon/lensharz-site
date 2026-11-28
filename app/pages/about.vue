@@ -31,6 +31,14 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
             </dd>
           </div>
           <div class="flex gap-4">
+            <dt class="grid size-11 shrink-0 place-items-center rounded-full bg-gold-soft text-gold-deep">
+              <Icon name="phone" class="size-5" /><span class="sr-only">Phone</span>
+            </dt>
+            <dd class="pt-2.5">
+              <a :href="SHOP.phone.href" class="font-semibold text-ink underline decoration-gold underline-offset-4">{{ SHOP.phone.display }}</a>
+            </dd>
+          </div>
+          <div class="flex gap-4">
             <dt
               class="grid size-11 shrink-0 place-items-center rounded-full bg-gold-soft text-gold-deep"
             >
