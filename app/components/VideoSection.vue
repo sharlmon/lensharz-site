@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The newest four videos on the home page; the rest are on the videos page.
+// The newest five videos on the home page; all of them are on the videos page.
 import { VIDEOS } from '~/data/social'
 </script>
 
@@ -9,6 +9,6 @@ import { VIDEOS } from '~/data/social'
       <h2 id="videos-title" class="text-2xl sm:text-[1.75rem]">Watch Lensharz</h2>
       <NuxtLink to="/videos" class="text-sm font-semibold text-gold-deep hover:text-ink">All videos →</NuxtLink>
     </div>
-    <VideoList :videos="VIDEOS.slice(0, 4)" swipe class="mt-4" />
+    <VideoList :videos="VIDEOS.slice(0, 5)" layout="row" class="mt-4" />
   </section>
 </template>

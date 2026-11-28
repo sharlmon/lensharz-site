@@ -32,7 +32,7 @@ const writeLink = computed(() =>
     </div>
     <div v-else class="mt-4 flex flex-wrap items-center gap-4 rounded-2xl bg-white p-5 ring-1 ring-line">
       <span class="grid size-11 place-items-center rounded-full bg-gold-soft text-gold-deep"><Icon name="star" class="size-5" /></span>
-      <p class="min-w-0 flex-1 text-sm leading-6 text-ink-soft">
+      <p class="min-w-[13rem] flex-1 text-sm leading-6 text-ink-soft">
         Bought from us? Tell us how it went. With your permission, we show it here.
       </p>
       <a

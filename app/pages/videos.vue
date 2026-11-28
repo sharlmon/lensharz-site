@@ -15,7 +15,7 @@ const order = computed(() => shopMessageLink('Hello Lensharz, I saw your video a
         <div>
           <p class="eyebrow text-blush-deep">From the shop</p>
           <h1 class="mt-1.5 text-3xl sm:text-4xl">Watch Lensharz</h1>
-          <p class="mt-2 max-w-xl text-[15px] text-ink-soft">Orders being packed, what is in stock and skincare routines. Tap a video to play it here.</p>
+          <p class="mt-2 max-w-xl text-[15px] text-ink-soft">Orders being packed, what is in stock and skincare routines. Tap a video to watch it here.</p>
         </div>
         <a
           :href="`https://www.tiktok.com/@${TIKTOK_HANDLE}`"
@@ -29,11 +29,11 @@ const order = computed(() => shopMessageLink('Hello Lensharz, I saw your video a
     </section>
 
     <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-      <VideoList v-if="VIDEOS.length" :videos="VIDEOS" />
+      <VideoList v-if="VIDEOS.length" :videos="VIDEOS" layout="feature" />
       <p v-else class="py-10 text-center text-ink-soft">Videos are coming soon.</p>
 
       <div v-if="order" class="mt-8 flex flex-wrap items-center gap-4 rounded-2xl bg-white p-5 ring-1 ring-line">
-        <p class="min-w-0 flex-1 text-sm leading-6 text-ink">Saw something you like? Order it on WhatsApp or call {{ SHOP.phone.display }}.</p>
+        <p class="min-w-[13rem] flex-1 text-sm leading-6 text-ink">Saw something you like? Order it on WhatsApp or call {{ SHOP.phone.display }}.</p>
         <a :href="order" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1f7a4d] px-5 text-sm font-semibold text-white">
           <Icon name="whatsapp" class="size-4" /> Order on WhatsApp
         </a>
