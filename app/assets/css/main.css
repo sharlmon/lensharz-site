@@ -25,50 +25,51 @@
   --color-sage-deep: #4f6648;
 }
 
-html {
-  background: var(--color-cream);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-}
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
 
-body {
-  font-size: 15px;
-  line-height: 1.6;
-}
+  body {
+    font-size: 15px;
+    line-height: 1.6;
+  }
 
-/* Type scale: one display serif with optical sizing (finer at large sizes), a clean sans for the rest. */
-h1,
-h2,
-.font-display {
-  font-family: var(--font-serif);
-  font-optical-sizing: auto;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
-  color: var(--color-ink);
-}
-h1 {
-  font-weight: 380;
-  letter-spacing: -0.028em;
-  line-height: 1.05;
-}
-h1 em,
-h2 em {
-  font-style: italic;
-  font-weight: 360;
-}
-h3 {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: -0.005em;
-}
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  /* Type scale: one display serif with optical sizing (finer at large sizes), a clean sans for the rest. */
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+  h1 {
+    font-weight: 380;
+    letter-spacing: -0.028em;
+    line-height: 1.05;
+  }
+  h1 em,
+  h2 em {
+    font-style: italic;
+    font-weight: 360;
+  }
+  h3 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
 }
 
 :focus-visible {

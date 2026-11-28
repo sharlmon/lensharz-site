@@ -25,7 +25,10 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
             >
               <Icon name="i-lucide-map-pin" class="size-5" /><span class="sr-only">Address</span>
             </dt>
-            <dd class="pt-2.5 text-ink">{{ SHOP.address }}</dd>
+            <dd class="pt-2.5 text-ink">
+              {{ SHOP.address }} (CBD)
+              <a :href="SHOP.mapsUrl" target="_blank" rel="noopener" class="ml-1 font-semibold underline decoration-gold underline-offset-4">Open in Google Maps</a>
+            </dd>
           </div>
           <div class="flex gap-4">
             <dt
@@ -59,6 +62,16 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
         />
         <p class="mt-6 font-display text-2xl text-sage-deep">Chosen with care in Nairobi</p>
       </div>
+    </div>
+    <div class="mt-8 overflow-hidden rounded-2xl ring-1 ring-line">
+      <iframe
+        :src="SHOP.mapsEmbed"
+        title="Map: Lensharz at Revlon Plaza, Nairobi CBD"
+        class="block h-72 w-full sm:h-96"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      />
     </div>
   </div>
 </template>

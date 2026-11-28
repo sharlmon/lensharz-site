@@ -150,9 +150,19 @@ const faq = [
         <div>
           <p class="eyebrow text-gold-soft">Visit us</p>
           <h2 class="mt-2 text-2xl">Revlon Plaza, 2nd floor</h2>
-          <p class="mt-2 text-sm leading-6 text-cream/80">See the range in Nairobi, or message us and we deliver.</p>
+          <p class="mt-2 text-sm leading-6 text-cream/80">Nairobi CBD. See the whole range in person, or message us on WhatsApp first to check stock.</p>
         </div>
-        <NuxtLink to="/about" class="inline-flex min-h-11 w-fit items-center rounded-full bg-cream px-5 text-sm font-semibold text-ink">How to find us</NuxtLink>
+        <div class="flex flex-wrap gap-2.5">
+          <a
+            :href="SHOP.mapsUrl"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex min-h-11 items-center gap-2 rounded-full bg-cream px-5 text-sm font-semibold text-ink transition hover:bg-gold-soft"
+          >
+            <Icon name="map-pin" class="size-4" /> Open in Google Maps
+          </a>
+          <NuxtLink to="/about" class="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-cream ring-1 ring-cream/30 hover:ring-cream/70">Visit us</NuxtLink>
+        </div>
       </div>
       <div>
         <h2 class="text-2xl text-ink">Questions</h2>

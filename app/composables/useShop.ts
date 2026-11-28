@@ -1,7 +1,9 @@
 export const SHOP = {
   name: 'Lensharz',
   address: 'Revlon Plaza, 2nd floor, Nairobi',
-  partOf: 'Hodari Stores'
+  partOf: 'Hodari Stores',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Revlon+Plaza%2C+Nairobi+CBD',
+  mapsEmbed: 'https://maps.google.com/maps?q=Revlon%20Plaza%2C%20Nairobi%20CBD&z=17&output=embed'
 } as const
 
 /** A file in /public, with the site's base path (GitHub Pages serves the site under /lensharz-site/). */
