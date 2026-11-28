@@ -12,7 +12,7 @@ const time = (s: number) => `0:${String(s).padStart(2, '0')}`
       <h2 id="videos-title" class="text-2xl sm:text-[1.75rem]">Watch Lensharz</h2>
       <a :href="`https://www.tiktok.com/@${TIKTOK_HANDLE}`" target="_blank" rel="noopener" class="text-sm font-semibold text-gold-deep">More on TikTok →</a>
     </div>
-    <ul class="-mx-4 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0">
+    <ul class="-mx-4 mt-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0">
       <li v-for="video in VIDEOS" :key="video.tiktokId" class="w-[68vw] max-w-[270px] shrink-0 snap-start sm:w-auto sm:max-w-none">
         <div class="relative aspect-[9/16] overflow-hidden rounded-2xl bg-ink ring-1 ring-line">
           <template v-if="playing === video.tiktokId">
