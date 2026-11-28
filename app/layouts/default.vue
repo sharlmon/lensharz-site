@@ -14,6 +14,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
       <slot />
     </main>
     <SiteFooter />
+    <FollowPrompt />
     <a
       v-if="contact?.whatsapp_url"
       :href="contact.whatsapp_url"
