@@ -63,7 +63,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
       </div>
     </div>
     <div class="border-t border-cream/10">
-      <p class="mx-auto max-w-6xl px-4 py-4 text-xs text-cream/60 sm:px-6">
+      <p class="mx-auto max-w-6xl px-4 pb-24 pt-4 text-xs text-cream/60 sm:px-6">
         © {{ new Date().getFullYear() }} Lensharz, part of {{ SHOP.partOf }}. Prices in Kenyan
         shillings.
       </p>
