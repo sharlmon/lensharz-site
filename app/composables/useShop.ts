@@ -1,6 +1,6 @@
 export const SHOP = {
   name: 'Lensharz',
-  address: 'Revlon Plaza, 2nd floor, Nairobi',
+  address: 'Revlon Plaza, 2nd floor, Shop No. 2, Nairobi',
   partOf: 'Hodari Stores',
   phone: { display: '0720 870 431', href: 'tel:+254720870431' },
   socials: [

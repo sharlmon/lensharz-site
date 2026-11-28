@@ -62,7 +62,7 @@ useSeoMeta({
 
     <section>
       <h2>Contact</h2>
-      <p>Lensharz, Revlon Plaza, 2nd floor, Nairobi, Kenya (part of Hodari Stores). Phone: <a :href="SHOP.phone.href" class="underline">{{ SHOP.phone.display }}</a>.</p>
+      <p>Lensharz, Revlon Plaza, 2nd floor, Shop No. 2, Nairobi, Kenya (part of Hodari Stores). Phone: <a :href="SHOP.phone.href" class="underline">{{ SHOP.phone.display }}</a>.</p>
     </section>
   </PolicyPage>
 </template>

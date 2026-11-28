@@ -1,6 +1,6 @@
 # Lensharz website
 
-The website of Lensharz, the baby and beauty shop at Revlon Plaza, 2nd floor, Nairobi (part of Hodari Stores).
+The website of Lensharz, the baby and beauty shop at Revlon Plaza, 2nd floor, Shop No. 2, Nairobi (part of Hodari Stores).
 
 - **Fast and live:** pages are pre-rendered at build time (every push and every 6 hours), then products, prices and stock refresh in the browser from the Hodari catalogue API (`https://hodaristores.uk/api/v1/catalog/...`), the same backend as hodaristores.uk. Only the `baby-kids` and `beauty-personal-care` categories are shown.
 - **Orders:** the bag sends one WhatsApp message to the Lensharz number, with titles and prices read fresh from the catalogue.

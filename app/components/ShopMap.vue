@@ -40,7 +40,7 @@ onMounted(() => {
     })
     L.marker([lat, lng], { icon: pin, title: 'Lensharz, Revlon Plaza' })
       .addTo(map)
-      .bindTooltip('Lensharz · Revlon Plaza, 2nd floor', { direction: 'top', offset: [0, -40], permanent: true })
+      .bindTooltip('Lensharz · 2nd floor, Shop No. 2', { direction: 'top', offset: [0, -40], permanent: true })
   }
   const io = new IntersectionObserver(entries => {
     if (entries.some(e => e.isIntersecting)) {
@@ -65,7 +65,7 @@ onBeforeUnmount(() => map?.remove())
       />
       <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full">
         <div class="mb-1 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[12px] font-semibold text-ink shadow ring-1 ring-line">
-          Lensharz · Revlon Plaza, 2nd floor
+          Lensharz · 2nd floor, Shop No. 2
         </div>
         <div class="shop-pin mx-auto"><span></span></div>
       </div>

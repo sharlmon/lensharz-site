@@ -42,7 +42,7 @@ useSeoMeta({
       <h2>How to start a return</h2>
       <ol>
         <li>Message us on WhatsApp with your order details and a photo.</li>
-        <li>We tell you how to send or bring the product back to Revlon Plaza, 2nd floor.</li>
+        <li>We tell you how to send or bring the product back to Revlon Plaza, 2nd floor, Shop No. 2.</li>
         <li>We check it within 3 working days and tell you the outcome within 7 days.</li>
       </ol>
     </section>

@@ -29,7 +29,7 @@ const promises = [
     title: 'Order on WhatsApp',
     body: 'Our team confirms every order with you.'
   },
-  { icon: 'store', title: 'Visit the shop', body: 'Revlon Plaza, 2nd floor, Nairobi.' }
+  { icon: 'store', title: 'Visit the shop', body: 'Revlon Plaza, 2nd floor, Shop No. 2, Nairobi.' }
 ]
 
 const faq = [
@@ -46,7 +46,7 @@ const faq = [
   {
     question: 'Can I visit the shop?',
     answer:
-      'Yes, we are at Revlon Plaza, 2nd floor, in Nairobi. Message us on WhatsApp to check that what you want is in stock.'
+      'Yes, we are at Revlon Plaza, 2nd floor, Shop No. 2, in Nairobi. Message us on WhatsApp to check that what you want is in stock.'
   },
   {
     question: 'Which nappy size do I need?',
@@ -156,7 +156,7 @@ const faq = [
       <div class="flex flex-col justify-between gap-5 rounded-2xl bg-ink p-6 text-cream">
         <div>
           <p class="eyebrow text-gold-soft">Visit us</p>
-          <h2 class="mt-2 text-2xl">Revlon Plaza, 2nd floor</h2>
+          <h2 class="mt-2 text-2xl">Revlon Plaza, 2nd floor, Shop No. 2</h2>
           <p class="mt-2 text-sm leading-6 text-cream/80">Nairobi CBD. See the whole range in person, or message us on WhatsApp first to check stock.</p>
         </div>
         <ShopMap height="h-48" :zoom="16" still="map-revlon-plaza-z16.webp" :directions="false" />
