@@ -129,7 +129,7 @@ useSeoMeta({
       <div>
         <p
           :class="[
-            'text-xs font-semibold uppercase tracking-[0.2em]',
+            'eyebrow',
             isBeauty ? 'text-blush-deep' : 'text-sage-deep'
           ]"
         >

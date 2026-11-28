@@ -13,6 +13,10 @@ const [{ data: baby }, { data: beauty }] = await Promise.all([
 
 const babyPick = computed(() => baby.value?.items.find(p => p.thumbnail) ?? null)
 const beautyPick = computed(() => beauty.value?.items.find(p => p.thumbnail) ?? null)
+const tiles = computed(() => [
+  { to: '/baby', label: 'Baby & Kids', short: 'Baby', alt: 'Shop baby and kids products', image: babyPick.value?.thumbnail?.url, bg: 'bg-sage', text: 'text-sage-deep' },
+  { to: '/beauty', label: 'Beauty', short: 'Beauty', alt: 'Shop beauty and personal care', image: beautyPick.value?.thumbnail?.url, bg: 'bg-blush', text: 'text-blush-deep' }
+])
 
 const promises = [
   {
@@ -56,16 +60,16 @@ const faq = [
   <div>
     <!-- Hero -->
     <section class="border-b border-line">
-      <div class="mx-auto grid max-w-6xl items-center gap-6 px-4 py-7 sm:px-6 md:grid-cols-[1fr_1.05fr] md:gap-10 md:py-10">
-        <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-deep">Baby &amp; beauty, Nairobi</p>
-          <h1 class="mt-3 text-[2.1rem] font-medium leading-[1.08] text-ink sm:text-5xl">
-            Gentle care for little ones, <em class="font-normal text-gold-deep">and for you.</em>
+      <div class="mx-auto grid max-w-6xl items-center gap-7 px-4 py-8 sm:px-6 md:grid-cols-[1.1fr_1fr] md:gap-12 md:py-12">
+        <div class="max-w-xl">
+          <p class="eyebrow text-gold-deep">Lensharz · Nairobi</p>
+          <h1 class="mt-3 text-[2.35rem] sm:text-[3.4rem]">
+            Gentle care for little ones, <em class="text-gold-deep">and&nbsp;for&nbsp;you.</em>
           </h1>
-          <p class="mt-3 max-w-md text-[15px] leading-6 text-ink-soft">
+          <p class="mt-4 max-w-md text-base leading-7 text-ink-soft">
             Nappies, wipes and baby essentials, with skincare favourites. Prices in shillings, orders confirmed on WhatsApp.
           </p>
-          <div class="mt-5 flex flex-wrap gap-2.5">
+          <div class="mt-6 flex flex-wrap gap-2.5">
             <NuxtLink to="/baby" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-cream transition hover:bg-gold-deep">
               Shop baby <Icon name="arrow-right" class="size-4" />
             </NuxtLink>
@@ -74,32 +78,34 @@ const faq = [
             </NuxtLink>
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <NuxtLink to="/baby" class="group relative flex h-44 flex-col justify-between overflow-hidden rounded-2xl bg-sage p-4 sm:h-60">
-            <span class="relative z-10 font-display text-lg text-sage-deep sm:text-xl">Baby &amp; Kids</span>
-            <img
-              v-if="babyPick?.thumbnail"
-              :src="resized(babyPick.thumbnail.url, 360)"
-              :srcset="srcset(babyPick.thumbnail.url, 360)"
-              alt=""
-              width="360"
-              height="360"
-              fetchpriority="high"
-              class="absolute bottom-3 right-3 h-[72%] w-[72%] rounded-xl bg-white object-contain p-2 shadow-sm transition duration-300 group-hover:scale-105"
-            />
-          </NuxtLink>
-          <NuxtLink to="/beauty" class="group relative flex h-44 flex-col justify-between overflow-hidden rounded-2xl bg-blush p-4 sm:h-60">
-            <span class="relative z-10 font-display text-lg text-blush-deep sm:text-xl">Beauty</span>
-            <img
-              v-if="beautyPick?.thumbnail"
-              :src="resized(beautyPick.thumbnail.url, 360)"
-              :srcset="srcset(beautyPick.thumbnail.url, 360)"
-              alt=""
-              width="360"
-              height="360"
-              fetchpriority="high"
-              class="absolute bottom-3 right-3 h-[72%] w-[72%] rounded-xl bg-white object-contain p-2 shadow-sm transition duration-300 group-hover:scale-105"
-            />
+
+        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+          <NuxtLink
+            v-for="tile in tiles"
+            :key="tile.to"
+            :to="tile.to"
+            :class="['group flex flex-col overflow-hidden rounded-2xl p-2 ring-1 ring-black/5 transition hover:-translate-y-0.5', tile.bg]"
+          >
+            <div class="grid aspect-[4/5] place-items-center overflow-hidden rounded-xl bg-white">
+              <img
+                v-if="tile.image"
+                :src="resized(tile.image, 360)"
+                :srcset="srcset(tile.image, 360)"
+                :alt="tile.alt"
+                width="360"
+                height="450"
+                fetchpriority="high"
+                class="size-full object-contain p-3 transition duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="flex items-center justify-between gap-2 px-2 pb-1.5 pt-3">
+              <span :class="['font-display whitespace-nowrap text-lg leading-tight sm:text-xl', tile.text]"
+                ><span class="sm:hidden">{{ tile.short }}</span><span class="hidden sm:inline">{{ tile.label }}</span></span
+              >
+              <span :class="['grid size-8 shrink-0 place-items-center rounded-full bg-white/80 transition group-hover:bg-white', tile.text]">
+                <Icon name="arrow-right" class="size-4" />
+              </span>
+            </div>
           </NuxtLink>
         </div>
       </div>
@@ -142,7 +148,7 @@ const faq = [
     <section class="mx-auto mt-12 grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-[1fr_1.4fr] md:gap-10">
       <div class="flex flex-col justify-between gap-5 rounded-2xl bg-ink p-6 text-cream">
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-soft">Visit us</p>
+          <p class="eyebrow text-gold-soft">Visit us</p>
           <h2 class="mt-2 text-2xl">Revlon Plaza, 2nd floor</h2>
           <p class="mt-2 text-sm leading-6 text-cream/80">See the range in Nairobi, or message us and we deliver.</p>
         </div>

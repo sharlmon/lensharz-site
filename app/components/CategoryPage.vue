@@ -70,7 +70,7 @@ const toneClasses = computed(() =>
       <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
         <p
           :class="[
-            'text-[11px] font-semibold uppercase tracking-[0.2em]',
+            'eyebrow',
             tone === 'sage' ? 'text-sage-deep' : 'text-blush-deep'
           ]"
         >

@@ -11,7 +11,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
   <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
     <div class="grid gap-10 md:grid-cols-[1.1fr_1fr] md:items-center">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">Visit us</p>
+        <p class="eyebrow text-gold-deep">Visit us</p>
         <h1 class="mt-3 text-4xl text-ink sm:text-5xl">Lensharz, Revlon Plaza</h1>
         <p class="mt-5 max-w-lg leading-7 text-ink-soft">
           Lensharz is a baby and beauty shop in Nairobi, part of Hodari Stores. We stock nappies,

@@ -12,7 +12,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
         </p>
       </div>
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft">Shop</p>
+        <p class="eyebrow text-gold-soft">Shop</p>
         <ul class="mt-4 space-y-2 text-sm">
           <li><NuxtLink to="/baby" class="hover:text-gold-soft">Baby &amp; Kids</NuxtLink></li>
           <li>
@@ -22,7 +22,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
         </ul>
       </div>
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft">Help</p>
+        <p class="eyebrow text-gold-soft">Help</p>
         <ul class="mt-4 space-y-2 text-sm">
           <li><NuxtLink to="/delivery" class="hover:text-gold-soft">Delivery and pickup</NuxtLink></li>
           <li><NuxtLink to="/returns" class="hover:text-gold-soft">Returns and refunds</NuxtLink></li>
@@ -30,7 +30,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
         </ul>
       </div>
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft">
+        <p class="eyebrow text-gold-soft">
           Visit or message us
         </p>
         <p class="mt-4 text-sm leading-6">{{ SHOP.address }}</p>

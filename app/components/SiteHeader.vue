@@ -27,11 +27,11 @@ const links = [
       </button>
       <NuxtLink to="/" class="flex items-center gap-3" aria-label="Lensharz home">
         <img
-          :src="asset('brands/lensharz-logo-v1-160.webp')"
+          :src="asset('icon-192.png')"
           alt=""
           width="44"
           height="44"
-          class="size-9 rounded-full sm:size-10"
+          class="size-9 rounded-[10px] sm:size-10"
         />
         <span class="font-display text-xl font-semibold sm:text-2xl tracking-tight text-ink">Lensharz</span>
       </NuxtLink>

@@ -5,7 +5,7 @@ const contact = computed(() => contactLink())
 
 <template>
   <div class="mx-auto max-w-3xl px-4 py-7 sm:px-6 sm:py-9">
-    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-deep">{{ eyebrow }}</p>
+    <p class="eyebrow text-gold-deep">{{ eyebrow }}</p>
     <h1 class="mt-2 text-3xl text-ink sm:text-4xl">{{ title }}</h1>
     <p class="mt-3 text-[15px] leading-7 text-ink-soft">{{ lead }}</p>
     <p class="mt-2 text-xs text-ink-soft/80">Last updated {{ updated }}</p>

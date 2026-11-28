@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
-@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
 
 /* Lensharz: warm, soft and trustworthy. Gold from the logo on cream, blush for beauty, sage for baby.
    Text colours are checked against the cream background for at least 4.5:1 contrast. */
@@ -31,13 +32,43 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
+body {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Type scale: one display serif with optical sizing (finer at large sizes), a clean sans for the rest. */
 h1,
 h2,
-h3,
 .font-display {
   font-family: var(--font-serif);
   font-optical-sizing: auto;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--color-ink);
+}
+h1 {
+  font-weight: 380;
+  letter-spacing: -0.028em;
+  line-height: 1.05;
+}
+h1 em,
+h2 em {
+  font-style: italic;
+  font-weight: 360;
+}
+h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 :focus-visible {

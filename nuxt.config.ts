@@ -35,6 +35,9 @@ export default defineNuxtConfig({
       ],
       link: [
         { rel: 'icon', href: `${baseURL}favicon.ico`, sizes: '48x48' },
+        { rel: 'icon', href: `${baseURL}favicon-32.png`, type: 'image/png', sizes: '32x32' },
+        { rel: 'apple-touch-icon', href: `${baseURL}apple-touch-icon.png` },
+        { rel: 'manifest', href: `${baseURL}site.webmanifest` },
         { rel: 'preconnect', href: 'https://hodaristores.uk' },
         { rel: 'dns-prefetch', href: 'https://hodaristores.uk' }
       ]
