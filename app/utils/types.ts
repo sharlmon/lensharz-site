@@ -11,6 +11,7 @@ export interface ProductCard {
   thumbnail?: Media | null
   price_range: { minimum: Money; maximum: Money }
   availability: 'in_stock' | 'out_of_stock'
+  condition?: string | null
   variants: Variant[]
 }
 export interface ProductDetail extends ProductCard {

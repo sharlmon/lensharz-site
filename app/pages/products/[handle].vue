@@ -83,7 +83,7 @@ const answers = computed(() => [
   }
 ])
 
-const pageUrl = publicUrl(`/products/${p.handle}`)
+const pageUrl = publicUrl(`/products/${p.handle}/`)
 const shareText = computed(() => `${p.title}, ${formatKes(variant.value.price.amount)} at Lensharz`)
 const shareLink = computed(
   () => `https://wa.me/?text=${encodeURIComponent(`${shareText.value}\n${pageUrl}`)}`
@@ -106,15 +106,26 @@ const copyLink = async () => {
 const ogImage = images.value[0] ? resized(images.value[0].url, 800).replace('f_webp', 'f_jpeg') : publicUrl('/og-default.jpg')
 const description = (p.description ?? '').split('\n')[0]?.slice(0, 160) || `${p.title} at Lensharz, Nairobi.`
 useSeoMeta({
-  title: `${p.title} price in Kenya | Lensharz`,
+  title: pageTitle(`${p.title} price in Kenya`),
   description,
   ogTitle: `${p.title} · ${formatKes(p.price_range.minimum.amount)}`,
   ogDescription: description,
   ogImage,
   ogImageAlt: p.title,
-  ogUrl: pageUrl,
-  ogType: 'website',
   twitterCard: 'summary_large_image'
+})
+
+const site = useSiteUrl()
+useJsonLd('product', () => {
+  const current = product.value ?? p
+  return [
+    productData(site, current),
+    breadcrumbData(site, [
+      [isBeauty ? 'Beauty' : 'Baby & Kids', categoryPath(current.category?.handle)],
+      [current.title, `/products/${current.handle}`]
+    ]),
+    faqData(answers.value)
+  ]
 })
 </script>
 

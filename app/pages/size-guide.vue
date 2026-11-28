@@ -6,6 +6,13 @@ useSeoMeta({
   description: "Enter your baby's weight and see which nappy sizes fit, using the weight ranges printed on the Lupilu, Fred & Flo and Little Angels packs."
 })
 
+const answers = NAPPY_SIZES.map(s => ({
+  question: `What weight is size ${s.size} nappy for?`,
+  answer: `Size ${s.size} nappies fit babies of ${s.label}, based on the ranges printed on the packs Lensharz sells. Ranges differ a little between brands, so check the pack.`
+}))
+const site = useSiteUrl()
+useJsonLd('page', () => [faqData(answers), breadcrumbData(site, [['Nappy size guide', '/size-guide']])])
+
 const weight = ref<number | ''>('')
 const { data } = await useLiveData('size-guide', () => searchCatalogue({ category: 'baby-kids', limit: 100 }))
 const nappies = computed(() => (data.value?.items ?? []).filter(p => nappySize(p.title) !== null))
@@ -93,5 +100,8 @@ const matching = computed(() => nappies.value.filter(p => matches.value.some(s =
     <p class="mt-3 text-xs leading-5 text-ink-soft">
       Sizes 4, 5 and 6 use the Fred &amp; Flo 4+, 5+ and 6+ ranges. Weight ranges differ a little between brands, so check the pack. A guide only, not medical advice.
     </p>
+
+    <h2 class="mt-8 text-2xl">Common questions</h2>
+    <div class="mt-3"><FaqAccordion :items="answers" /></div>
   </div>
 </template>

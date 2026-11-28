@@ -30,3 +30,9 @@ When `lensharz.shop` is ready: add it as the Pages custom domain, set `SITE_BASE
 pnpm install
 pnpm dev   # http://localhost:3300, catalogue calls are forwarded to the live API
 ```
+
+## Search and AI answers
+
+- `app/utils/seo.ts` builds the structured data (shop, products, FAQs, breadcrumbs, videos). Only add facts visitors can see; never ratings or reviews that customers did not give.
+- `/sitemap.xml`, `/llms.txt` and `/robots.txt` are generated at each build. `robots.txt` only takes effect once the site has its own domain.
+- Google Search Console: put the "HTML tag" verification code in the repository variable `GOOGLE_VERIFICATION`, then submit the sitemap.

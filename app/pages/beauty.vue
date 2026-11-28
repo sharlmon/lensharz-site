@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Beauty and Personal Care | Lensharz',
+  title: 'Face washes and beauty care in Nairobi | Lensharz',
   description:
     'Face washes, cleansers and personal care favourites in Nairobi, with prices in KES. Ask us on WhatsApp for ingredients or expiry dates.'
 })

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const props = defineProps<{ error: { statusCode: number } }>()
 useSeoMeta({
+  robots: 'noindex',
   title:
     props.error.statusCode === 404 ? 'Page not found | Lensharz' : 'Something went wrong | Lensharz'
 })

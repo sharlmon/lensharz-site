@@ -2,7 +2,7 @@
 import type { DeckCard } from '~/components/HeroDeck.vue'
 
 useSeoMeta({
-  title: 'Lensharz: baby essentials and beauty in Nairobi',
+  title: 'Nappies, baby essentials & beauty in Nairobi | Lensharz',
   description:
     'Nappies, wipes and baby essentials, plus skincare and personal care favourites. Prices in KES, order on WhatsApp, visit us at Revlon Plaza, Nairobi.'
 })
@@ -73,7 +73,20 @@ const promises = [
   { icon: 'store', title: 'Visit the shop', body: 'Revlon Plaza, 2nd floor, Shop No. 2, Nairobi.' }
 ]
 
-const faq = [
+const nappyPrice = computed(() => {
+  const nappies = baby.value?.items.filter(p => /napp/i.test(p.title)) ?? []
+  return nappies.length ? formatKes(Math.min(...nappies.map(p => p.price_range.minimum.amount))) : null
+})
+
+const faq = computed(() => [
+  {
+    question: 'What is Lensharz?',
+    answer:
+      'Lensharz is a baby and beauty shop in Nairobi CBD, part of Hodari Stores. It sells nappies and baby essentials, face washes and personal care products, with prices in Kenyan shillings.'
+  },
+  ...(nappyPrice.value
+    ? [{ question: 'How much are nappies at Lensharz?', answer: `Nappy packs start at ${nappyPrice.value}. The price depends on the brand, size and number in the pack.` }]
+    : []),
   {
     question: 'How do I order?',
     answer:
@@ -94,7 +107,9 @@ const faq = [
     answer:
       "Use our nappy size guide (in the footer and on the Baby page): enter your baby's weight to see the sizes that fit. Still unsure? Send us the weight on WhatsApp."
   }
-]
+])
+
+useJsonLd('page', () => [faqData(faq.value)])
 </script>
 
 <template>

@@ -19,6 +19,8 @@ export default defineNuxtConfig({
       // The shop's public WhatsApp number in +254 form, set at build time (repository variable).
       whatsappNumber: process.env.NUXT_PUBLIC_WHATSAPP_NUMBER ?? '',
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL ?? 'https://sharlmon.github.io/lensharz-site',
+      // Google Search Console's verification code, if the owner uses the "HTML tag" method.
+      googleVerification: process.env.NUXT_PUBLIC_GOOGLE_VERIFICATION ?? '',
       // GoatCounter site code for cookie-free visitor counts; empty means nothing is counted.
       goatcounter: process.env.NUXT_PUBLIC_GOATCOUNTER ?? ''
     }
@@ -51,7 +53,7 @@ export default defineNuxtConfig({
       ]
     }
   },
-  nitro: { prerender: { crawlLinks: true, routes: ['/', '/baby', '/beauty', '/about', '/search', '/bag', '/returns', '/privacy', '/size-guide', '/videos'], failOnError: false } },
+  nitro: { prerender: { crawlLinks: true, routes: ['/', '/baby', '/beauty', '/about', '/search', '/bag', '/returns', '/privacy', '/size-guide', '/videos', '/sitemap.xml', '/robots.txt', '/llms.txt'], failOnError: false } },
   // Local work: the dev server forwards catalogue calls to the live API (no CORS needed).
   $development: {
     runtimeConfig: { public: { catalogueApi: '' } },

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Baby & Kids: nappies, wipes and essentials | Lensharz',
+  title: 'Baby nappies and essentials in Nairobi | Lensharz',
   description:
     'Lupilu, Fred & Flo and Little Angels nappies in every size, baby wipes and essentials in Nairobi, with prices in KES.'
 })

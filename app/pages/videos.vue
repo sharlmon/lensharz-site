@@ -2,9 +2,26 @@
 import { TIKTOK_HANDLE, VIDEOS } from '~/data/social'
 
 useSeoMeta({
-  title: 'Videos | Lensharz',
+  title: 'Videos from our Nairobi baby and beauty shop | Lensharz',
   description: 'Watch Lensharz: orders being packed, nappies in stock and skincare routines from the shop at Revlon Plaza, Nairobi.'
 })
+const site = useSiteUrl()
+const config = useRuntimeConfig()
+const origin = new URL(site).origin
+useJsonLd('page', () => [
+  breadcrumbData(site, [['Videos', '/videos']]),
+  ...VIDEOS.map(v => ({
+    '@type': 'VideoObject',
+    name: `${v.title} | Lensharz`,
+    description: `${v.title}: a video from the Lensharz shop at Revlon Plaza, Nairobi.`,
+    thumbnailUrl: `${site}/videos/${v.cover}`,
+    // A TikTok video's number carries the moment it was posted.
+    uploadDate: new Date(Number(BigInt(v.tiktokId) >> 32n) * 1000).toISOString(),
+    duration: `PT${v.seconds}S`,
+    embedUrl: `https://www.tiktok.com/player/v1/${v.tiktokId}`,
+    ...(v.file ? { contentUrl: `${origin}${config.app.baseURL}videos/${v.file}` } : {})
+  }))
+])
 const order = computed(() => shopMessageLink('Hello Lensharz, I saw your video and would like to order.'))
 </script>
 

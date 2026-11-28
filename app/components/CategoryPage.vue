@@ -77,6 +77,10 @@ const products = computed(() =>
       (props.category !== 'beauty-personal-care' || !need.value || BEAUTY_TAGS[p.handle]?.includes(need.value))
   )
 )
+const site = useSiteUrl()
+const path = props.category === 'baby-kids' ? '/baby' : '/beauty'
+useJsonLd('page', () => [breadcrumbData(site, [[props.title, path]]), itemListData(site, loaded.value)])
+
 const chip = (active: boolean) => [
   'shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ring-1 transition',
   active ? `${toneClasses.value} ring-transparent` : 'bg-white text-ink-soft ring-line hover:ring-gold'
