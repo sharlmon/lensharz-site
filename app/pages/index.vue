@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { DeckCard } from '~/components/HeroDeck.vue'
 
 useSeoMeta({
   title: 'Lensharz: baby essentials and beauty in Nairobi',
@@ -11,11 +12,48 @@ const [{ data: baby }, { data: beauty }] = await Promise.all([
   useLiveData('home-beauty', () => searchCatalogue({ category: 'beauty-personal-care', limit: 10 }))
 ])
 
-const babyPick = computed(() => baby.value?.items.find(p => p.thumbnail) ?? null)
-const beautyPick = computed(() => beauty.value?.items.find(p => p.thumbnail) ?? null)
-const tiles = computed(() => [
-  { to: '/baby', label: 'Baby & Kids', short: 'Baby', alt: 'Shop baby and kids products', image: babyPick.value?.thumbnail?.url, bg: 'bg-sage', text: 'text-sage-deep' },
-  { to: '/beauty', label: 'Beauty', short: 'Beauty', alt: 'Shop beauty and personal care', image: beautyPick.value?.thumbnail?.url, bg: 'bg-blush', text: 'text-blush-deep' }
+const babyPick = computed(
+  () => baby.value?.items.find(p => p.handle.startsWith('little-angels') && p.handle.includes('size-1') && p.thumbnail) ?? baby.value?.items.find(p => p.thumbnail) ?? null
+)
+const lowest = (items?: { price_range: { minimum: { amount: number } } }[]) =>
+  items?.length ? `From ${formatKes(Math.min(...items.map(p => p.price_range.minimum.amount)))}` : 'Prices in KES'
+
+const deck = computed<DeckCard[]>(() => [
+  {
+    to: '/baby',
+    badge: 'For little ones',
+    title: 'Baby & Kids',
+    accent: 'Nappies in every size',
+    detail: lowest(baby.value?.items),
+    icon: 'shopping-bag',
+    button: 'Shop baby',
+    image: babyPick.value?.thumbnail?.url ?? asset('videos/rascals-nappies.jpg'),
+    fit: babyPick.value?.thumbnail ? 'pack' : 'cover'
+  },
+  {
+    to: '/beauty',
+    badge: 'For you',
+    title: 'Beauty & Care',
+    accent: 'Cleansers and face washes',
+    detail: lowest(beauty.value?.items),
+    icon: 'shopping-bag',
+    button: 'Shop beauty',
+    image: asset('videos/rice-niacinamide.jpg'),
+    fit: 'cover',
+    position: '50% 30%'
+  },
+  {
+    to: '/videos',
+    badge: 'New stock',
+    title: 'See what just arrived',
+    accent: 'Watch the shop',
+    detail: 'Revlon Plaza, 2nd floor, Shop No. 2',
+    icon: 'map-pin',
+    button: 'Watch videos',
+    image: asset('videos/hero-new-stock.jpg'),
+    fit: 'cover',
+    position: '50% 20%'
+  }
 ])
 
 const promises = [
@@ -59,7 +97,7 @@ const faq = [
 <template>
   <div>
     <!-- Hero -->
-    <section class="border-b border-line">
+    <section class="overflow-hidden border-b border-line">
       <div class="mx-auto grid max-w-6xl items-center gap-7 px-4 py-8 sm:px-6 md:grid-cols-[1.1fr_1fr] md:gap-12 md:py-12">
         <div class="max-w-xl">
           <p class="eyebrow text-gold-deep">Lensharz · Nairobi</p>
@@ -79,35 +117,7 @@ const faq = [
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 sm:gap-4">
-          <NuxtLink
-            v-for="tile in tiles"
-            :key="tile.to"
-            :to="tile.to"
-            :class="['group flex flex-col overflow-hidden rounded-2xl p-2 ring-1 ring-black/5 transition hover:-translate-y-0.5', tile.bg]"
-          >
-            <div class="grid aspect-[4/5] place-items-center overflow-hidden rounded-xl bg-white">
-              <img
-                v-if="tile.image"
-                :src="resized(tile.image, 360)"
-                :srcset="srcset(tile.image, 360)"
-                :alt="tile.alt"
-                width="360"
-                height="450"
-                fetchpriority="high"
-                class="size-full object-contain p-3 transition duration-300 group-hover:scale-[1.04]"
-              />
-            </div>
-            <div class="flex items-center justify-between gap-2 px-2 pb-1.5 pt-3">
-              <span :class="['font-display whitespace-nowrap text-lg leading-tight sm:text-xl', tile.text]"
-                ><span class="sm:hidden">{{ tile.short }}</span><span class="hidden sm:inline">{{ tile.label }}</span></span
-              >
-              <span :class="['grid size-8 shrink-0 place-items-center rounded-full bg-white/80 transition group-hover:bg-white', tile.text]">
-                <Icon name="arrow-right" class="size-4" />
-              </span>
-            </div>
-          </NuxtLink>
-        </div>
+        <HeroDeck :cards="deck" />
       </div>
     </section>
 

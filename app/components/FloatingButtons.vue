@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The round buttons that stay on screen: Instagram on the left; TikTok above WhatsApp on the right.
+// The round buttons that stay on screen, stacked on the right: Instagram, TikTok, then WhatsApp.
 // All of them pop in 3 seconds after someone arrives. Nothing is sent to those companies unless a
 // button is tapped.
 import { TIKTOK_HANDLE } from '~/data/social'
@@ -24,10 +24,10 @@ const round = 'group fixed z-40 grid size-13 place-items-center rounded-full tex
       :href="instagram.url"
       target="_blank"
       rel="noopener"
-      :class="[round, 'bottom-4 left-4 bg-[linear-gradient(45deg,#f09433_0%,#e6683c_25%,#dc2743_50%,#cc2366_75%,#bc1888_100%)] shadow-lg']"
+      :class="[round, 'bottom-[9.5rem] right-4 bg-[linear-gradient(45deg,#f09433_0%,#e6683c_25%,#dc2743_50%,#cc2366_75%,#bc1888_100%)] shadow-lg']"
       aria-label="Follow Lensharz on Instagram"
     >
-      <HoverLabel text="Follow us" side="right" />
+      <HoverLabel text="Follow us" />
       <Icon name="instagram" class="size-6" />
     </a>
   </Transition>
