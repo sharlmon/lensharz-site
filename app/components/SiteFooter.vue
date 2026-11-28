@@ -10,6 +10,19 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
         <p class="mt-3 max-w-xs text-sm leading-6 text-cream/75">
           Baby essentials and beauty favourites, chosen with care in Nairobi.
         </p>
+        <div class="mt-4 flex gap-2">
+          <a
+            v-for="social in SHOP.socials"
+            :key="social.name"
+            :href="social.url"
+            target="_blank"
+            rel="noopener"
+            :aria-label="`Lensharz on ${social.name}`"
+            class="grid size-10 place-items-center rounded-full bg-cream/10 text-cream transition hover:bg-gold-soft hover:text-ink"
+          >
+            <Icon :name="social.icon" class="size-[18px]" />
+          </a>
+        </div>
       </div>
       <div>
         <p class="eyebrow text-gold-soft">Shop</p>
@@ -40,7 +53,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
           rel="noopener"
           class="mt-3 inline-flex items-center gap-2 text-sm font-semibold hover:text-gold-soft"
         >
-          <Icon name="i-lucide-message-circle" class="size-4" /> Chat on WhatsApp
+          <Icon name="whatsapp" class="size-4" /> Chat on WhatsApp
         </a>
       </div>
     </div>

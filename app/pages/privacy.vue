@@ -29,7 +29,7 @@ useSeoMeta({
     <section>
       <h2>Who sees it</h2>
       <p>
-        Only the Lensharz and Hodari Stores staff who need it, and the delivery partner who needs your address. The website is hosted on GitHub Pages, and product information comes from the Hodari Stores server at hodaristores.uk; these services process technical information on our behalf. WhatsApp messages are handled by WhatsApp under its own terms, and the map on the Visit us page is shown by Google Maps under Google’s terms.
+        Only the Lensharz and Hodari Stores staff who need it, and the delivery partner who needs your address. The website is hosted on GitHub Pages, and product information comes from the Hodari Stores server at hodaristores.uk; these services process technical information on our behalf. WhatsApp messages are handled by WhatsApp under its own terms, and the maps are drawn from OpenStreetMap, whose servers see the request like any website; the "Directions" links open Google Maps.
       </p>
     </section>
 

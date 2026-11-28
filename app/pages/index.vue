@@ -25,7 +25,7 @@ const promises = [
     body: 'Brands we know, in their original packs.'
   },
   {
-    icon: 'message-circle',
+    icon: 'whatsapp',
     title: 'Order on WhatsApp',
     body: 'Our team confirms every order with you.'
   },
@@ -152,6 +152,7 @@ const faq = [
           <h2 class="mt-2 text-2xl">Revlon Plaza, 2nd floor</h2>
           <p class="mt-2 text-sm leading-6 text-cream/80">Nairobi CBD. See the whole range in person, or message us on WhatsApp first to check stock.</p>
         </div>
+        <ShopMap height="h-48" :zoom="16" still="map-revlon-plaza-z16.webp" :directions="false" />
         <div class="flex flex-wrap gap-2.5">
           <a
             :href="SHOP.mapsUrl"

@@ -2,6 +2,7 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/fraunces/opsz.css';
 @import '@fontsource-variable/fraunces/opsz-italic.css';
+@import 'leaflet/dist/leaflet.css';
 
 /* Lensharz: warm, soft and trustworthy. Gold from the logo on cream, blush for beauty, sage for baby.
    Text colours are checked against the cream background for at least 4.5:1 contrast. */
@@ -84,4 +85,46 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Shop map (ShopMap.vue) */
+.shop-pin {
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--color-gold-deep);
+  transform: rotate(-45deg);
+  box-shadow: 0 6px 14px -4px rgba(43, 36, 32, 0.5);
+  display: grid;
+  place-items: center;
+  border: 2px solid white;
+}
+.shop-pin span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+}
+.leaflet-tooltip {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink);
+  border-radius: 999px;
+  padding: 4px 10px;
+  border: 1px solid var(--color-line);
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-cream-deep);
+}
+/* Tailwind's reset (max-width: 100%; height: auto on images) collapses Leaflet's map tiles */
+.leaflet-container img.leaflet-tile {
+  max-width: none !important;
+  max-height: none !important;
+  width: 256px !important;
+  height: 256px !important;
+}
+.leaflet-container .leaflet-marker-icon {
+  max-width: none !important;
 }

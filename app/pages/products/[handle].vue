@@ -188,7 +188,7 @@ useSeoMeta({
             class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#1f7a4d] px-6 py-3 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
             @click="orderOnWhatsApp"
           >
-            <Icon name="i-lucide-message-circle" class="size-4" /> Order on WhatsApp
+            <Icon name="whatsapp" class="size-4" /> Order on WhatsApp
           </button>
         </div>
         <p v-if="added" class="mt-3 text-sm text-ink-soft">

@@ -34,7 +34,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
             <dt
               class="grid size-11 shrink-0 place-items-center rounded-full bg-gold-soft text-gold-deep"
             >
-              <Icon name="i-lucide-message-circle" class="size-5" /><span class="sr-only"
+              <Icon name="whatsapp" class="size-5" /><span class="sr-only"
                 >WhatsApp</span
               >
             </dt>
@@ -51,6 +51,18 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
             </dd>
           </div>
         </dl>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <a
+            v-for="social in SHOP.socials"
+            :key="social.name"
+            :href="social.url"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-ink ring-1 ring-line transition hover:ring-gold"
+          >
+            <Icon :name="social.icon" class="size-4" /> {{ social.name }}
+          </a>
+        </div>
       </div>
       <div class="rounded-2xl bg-sage p-8 text-center">
         <img
@@ -63,15 +75,6 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
         <p class="mt-6 font-display text-2xl text-sage-deep">Chosen with care in Nairobi</p>
       </div>
     </div>
-    <div class="mt-8 overflow-hidden rounded-2xl ring-1 ring-line">
-      <iframe
-        :src="SHOP.mapsEmbed"
-        title="Map: Lensharz at Revlon Plaza, Nairobi CBD"
-        class="block h-72 w-full sm:h-96"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        allowfullscreen
-      />
-    </div>
+    <div class="mt-8"><ShopMap height="h-80 sm:h-[26rem]" /></div>
   </div>
 </template>

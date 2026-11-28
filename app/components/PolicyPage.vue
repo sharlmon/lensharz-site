@@ -21,7 +21,7 @@ const contact = computed(() => contactLink())
         rel="noopener"
         class="ml-auto inline-flex min-h-10 items-center gap-2 rounded-full bg-[#1f7a4d] px-4 text-sm font-semibold text-white"
       >
-        <Icon name="message-circle" class="size-4" /> Message Lensharz
+        <Icon name="whatsapp" class="size-4" /> Message Lensharz
       </a>
     </div>
   </div>

@@ -2,8 +2,13 @@ export const SHOP = {
   name: 'Lensharz',
   address: 'Revlon Plaza, 2nd floor, Nairobi',
   partOf: 'Hodari Stores',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Revlon+Plaza%2C+Nairobi+CBD',
-  mapsEmbed: 'https://maps.google.com/maps?q=Revlon%20Plaza%2C%20Nairobi%20CBD&z=17&output=embed'
+  socials: [
+    { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/lensharzbeautyproducts3' },
+    { name: 'TikTok', icon: 'tiktok', url: 'https://www.tiktok.com/@lenshazbeautyproducts' }
+  ],
+  // Revlon Plaza, Tubman Road, Nairobi CBD (OpenStreetMap)
+  location: { lat: -1.2822154, lng: 36.8210691 },
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Revlon+Plaza%2C+Tubman+Road%2C+Nairobi',
 } as const
 
 /** A file in /public, with the site's base path (GitHub Pages serves the site under /lensharz-site/). */

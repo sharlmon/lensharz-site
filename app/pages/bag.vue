@@ -110,7 +110,7 @@ const send = async () => {
           class="mt-6 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[#1f7a4d] text-base font-semibold text-white hover:brightness-110 disabled:opacity-60"
           @click="send"
         >
-          <Icon name="i-lucide-message-circle" class="size-5" /> Send order on WhatsApp
+          <Icon name="whatsapp" class="size-5" /> Send order on WhatsApp
         </button>
         <p v-if="error" class="mt-3 text-sm text-blush-deep" role="alert">{{ error }}</p>
         <p class="mt-4 text-center text-xs text-ink-soft">
