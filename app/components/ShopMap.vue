@@ -80,9 +80,9 @@ onBeforeUnmount(() => map?.remove())
       :href="SHOP.mapsUrl"
       target="_blank"
       rel="noopener"
-      class="absolute bottom-3 left-3 z-[500] inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-xs font-semibold text-ink shadow-md ring-1 ring-line hover:ring-gold"
+      class="absolute bottom-3 left-3 z-[500] inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-xs font-semibold text-ink shadow-md ring-1 ring-line hover:ring-rose"
     >
-      <Icon name="map-pin" class="size-3.5 text-gold-deep" /> Directions in Google Maps
+      <Icon name="map-pin" class="size-3.5 text-rose-deep" /> Directions in Google Maps
     </a>
   </div>
 </template>

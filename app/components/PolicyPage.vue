@@ -5,7 +5,7 @@ const contact = computed(() => contactLink())
 
 <template>
   <div class="mx-auto max-w-3xl px-4 py-7 sm:px-6 sm:py-9">
-    <p class="eyebrow text-gold-deep">{{ eyebrow }}</p>
+    <p class="eyebrow text-rose-deep">{{ eyebrow }}</p>
     <h1 class="mt-2 text-3xl text-ink sm:text-4xl">{{ title }}</h1>
     <p class="mt-3 text-[15px] leading-7 text-ink-soft">{{ lead }}</p>
     <p class="mt-2 text-xs text-ink-soft/80">Last updated {{ updated }}</p>
@@ -15,7 +15,7 @@ const contact = computed(() => contactLink())
     <div class="mt-8 flex flex-wrap items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-line">
       <p class="text-sm text-ink">
         Questions? WhatsApp us or call
-        <a :href="SHOP.phone.href" class="font-semibold underline decoration-gold underline-offset-4">{{ SHOP.phone.display }}</a>.
+        <a :href="SHOP.phone.href" class="font-semibold underline decoration-rose underline-offset-4">{{ SHOP.phone.display }}</a>.
       </p>
       <a
         v-if="contact"

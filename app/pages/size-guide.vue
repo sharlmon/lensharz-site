@@ -46,7 +46,7 @@ const matching = computed(() => nappies.value.filter(p => matches.value.some(s =
           max="40"
           step="0.1"
           placeholder="e.g. 6.5"
-          class="min-h-12 w-40 rounded-full border-0 bg-cream px-5 text-lg ring-1 ring-line focus:ring-2 focus:ring-gold"
+          class="min-h-12 w-40 rounded-full border-0 bg-cream px-5 text-lg ring-1 ring-line focus:ring-2 focus:ring-rose"
         />
         <span class="text-ink-soft">kg</span>
       </div>
@@ -89,7 +89,7 @@ const matching = computed(() => nappies.value.filter(p => matches.value.some(s =
             <NuxtLink
               v-if="nappies.some(p => nappySize(p.title) === s.size)"
               :to="{ path: '/baby', query: { size: s.size } }"
-              class="font-semibold text-gold-deep underline underline-offset-4"
+              class="font-semibold text-rose-deep underline underline-offset-4"
               >Shop</NuxtLink
             >
             <span v-else class="text-ink-soft">Not in stock</span>

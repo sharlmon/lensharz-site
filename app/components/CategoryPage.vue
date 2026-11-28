@@ -83,7 +83,7 @@ useJsonLd('page', () => [breadcrumbData(site, [[props.title, path]]), itemListDa
 
 const chip = (active: boolean) => [
   'shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ring-1 transition',
-  active ? `${toneClasses.value} ring-transparent` : 'bg-white text-ink-soft ring-line hover:ring-gold'
+  active ? `${toneClasses.value} ring-transparent` : 'bg-white text-ink-soft ring-line hover:ring-rose'
 ]
 
 const setQuery = (patch: Record<string, string | undefined>) =>
@@ -124,7 +124,7 @@ const toneClasses = computed(() =>
               'shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ring-1 transition',
               !brand
                 ? `${toneClasses} ring-transparent`
-                : 'bg-white text-ink-soft ring-line hover:ring-gold'
+                : 'bg-white text-ink-soft ring-line hover:ring-rose'
             ]"
             :aria-pressed="!brand"
             @click="setQuery({ brand: undefined })"
@@ -139,7 +139,7 @@ const toneClasses = computed(() =>
               'shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ring-1 transition',
               brand === item.value
                 ? `${toneClasses} ring-transparent`
-                : 'bg-white text-ink-soft ring-line hover:ring-gold'
+                : 'bg-white text-ink-soft ring-line hover:ring-rose'
             ]"
             :aria-pressed="brand === item.value"
             @click="setQuery({ brand: item.value })"
@@ -187,7 +187,7 @@ const toneClasses = computed(() =>
         <NuxtLink
           v-if="sizeOptions.length"
           to="/size-guide"
-          class="ml-auto shrink-0 text-sm font-semibold text-gold-deep underline underline-offset-4"
+          class="ml-auto shrink-0 text-sm font-semibold text-rose-deep underline underline-offset-4"
           >Which size?</NuxtLink
         >
       </div>
@@ -208,7 +208,7 @@ const toneClasses = computed(() =>
       <div v-if="cursor" class="mt-6 text-center">
         <button
           type="button"
-          class="min-h-12 rounded-full bg-white px-8 text-sm font-semibold text-ink ring-1 ring-line hover:ring-gold disabled:opacity-60"
+          class="min-h-12 rounded-full bg-white px-8 text-sm font-semibold text-ink ring-1 ring-line hover:ring-rose disabled:opacity-60"
           :disabled="loadingMore"
           @click="loadMore"
         >

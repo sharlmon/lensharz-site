@@ -46,7 +46,7 @@ const deck = computed<DeckCard[]>(() => [
   },
   {
     to: '/videos',
-    tone: 'gold',
+    tone: 'rose',
     badge: 'New stock',
     title: 'See what just arrived',
     accent: 'Watch the shop',
@@ -118,18 +118,18 @@ useJsonLd('page', () => [faqData(faq.value)])
     <section class="overflow-hidden border-b border-line">
       <div class="mx-auto grid max-w-6xl items-center gap-7 px-4 py-8 sm:px-6 md:grid-cols-[1.1fr_1fr] md:gap-12 md:py-12">
         <div class="max-w-xl">
-          <p class="eyebrow text-gold-deep">Lensharz · Nairobi</p>
+          <p class="eyebrow text-rose-deep">Lensharz · Nairobi</p>
           <h1 class="mt-3 text-[2.35rem] sm:text-[3.4rem]">
-            Gentle care for little ones, <em class="text-gold-deep">and&nbsp;for&nbsp;you.</em>
+            Gentle care for little ones, <em class="text-rose-deep">and&nbsp;for&nbsp;you.</em>
           </h1>
           <p class="mt-4 max-w-md text-base leading-7 text-ink-soft">
             Nappies, wipes and baby essentials, with skincare favourites. Prices in shillings, orders confirmed on WhatsApp.
           </p>
           <div class="mt-6 flex flex-wrap gap-2.5">
-            <NuxtLink to="/baby" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-cream transition hover:bg-gold-deep">
+            <NuxtLink to="/baby" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-cream transition hover:bg-rose-deep">
               Shop baby <Icon name="arrow-right" class="size-4" />
             </NuxtLink>
-            <NuxtLink to="/beauty" class="inline-flex min-h-11 items-center rounded-full bg-white px-5 text-sm font-semibold text-ink ring-1 ring-line transition hover:ring-gold">
+            <NuxtLink to="/beauty" class="inline-flex min-h-11 items-center rounded-full bg-white px-5 text-sm font-semibold text-ink ring-1 ring-line transition hover:ring-rose">
               Shop beauty
             </NuxtLink>
           </div>
@@ -141,10 +141,10 @@ useJsonLd('page', () => [faqData(faq.value)])
     </section>
 
     <!-- Promises -->
-    <section class="border-b border-line bg-white/70">
+    <section class="border-b border-line bg-mint/60">
       <ul class="mx-auto flex max-w-6xl gap-6 overflow-x-auto px-4 py-3.5 text-sm sm:justify-between sm:px-6">
         <li v-for="item in promises" :key="item.title" class="flex shrink-0 items-center gap-2.5">
-          <Icon :name="item.icon" class="size-[18px] text-gold-deep" />
+          <Icon :name="item.icon" class="size-[18px] text-rose-deep" />
           <span class="font-medium text-ink">{{ item.title }}</span>
           <span class="hidden text-ink-soft xl:inline">· {{ item.body }}</span>
         </li>
@@ -156,8 +156,8 @@ useJsonLd('page', () => [faqData(faq.value)])
       <div class="flex items-baseline justify-between gap-4">
         <h2 class="text-2xl text-ink sm:text-[1.75rem]">Baby &amp; Kids</h2>
         <div class="flex shrink-0 items-baseline gap-4">
-          <NuxtLink to="/size-guide" class="text-sm font-semibold text-ink underline decoration-gold underline-offset-4">Size guide</NuxtLink>
-          <NuxtLink to="/baby" class="text-sm font-semibold text-gold-deep hover:text-ink">See all →</NuxtLink>
+          <NuxtLink to="/size-guide" class="text-sm font-semibold text-ink underline decoration-rose underline-offset-4">Size guide</NuxtLink>
+          <NuxtLink to="/baby" class="text-sm font-semibold text-rose-deep hover:text-ink">See all →</NuxtLink>
         </div>
       </div>
       <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -169,7 +169,7 @@ useJsonLd('page', () => [faqData(faq.value)])
     <section v-if="beauty?.items.length" class="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
       <div class="flex items-baseline justify-between gap-4">
         <h2 class="text-2xl text-ink sm:text-[1.75rem]">Beauty and Personal Care</h2>
-        <NuxtLink to="/beauty" class="shrink-0 text-sm font-semibold text-gold-deep hover:text-ink">See all →</NuxtLink>
+        <NuxtLink to="/beauty" class="shrink-0 text-sm font-semibold text-rose-deep hover:text-ink">See all →</NuxtLink>
       </div>
       <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <ProductCard v-for="product in beauty.items" :key="product.id" :product="product" />
@@ -184,7 +184,7 @@ useJsonLd('page', () => [faqData(faq.value)])
     <section class="mx-auto mt-12 grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-[1fr_1.4fr] md:gap-10">
       <div class="flex flex-col justify-between gap-5 rounded-2xl bg-ink p-6 text-cream">
         <div>
-          <p class="eyebrow text-gold-soft">Visit us</p>
+          <p class="eyebrow text-rose-soft">Visit us</p>
           <h2 class="mt-2 text-2xl">Revlon Plaza, 2nd floor, Shop No. 2</h2>
           <p class="mt-2 text-sm leading-6 text-cream/80">Nairobi CBD. See the whole range in person, or message us on WhatsApp first to check stock.</p>
         </div>
@@ -200,7 +200,7 @@ useJsonLd('page', () => [faqData(faq.value)])
             :href="SHOP.mapsUrl"
             target="_blank"
             rel="noopener"
-            class="inline-flex min-h-11 items-center gap-2 rounded-full bg-cream px-5 text-sm font-semibold text-ink transition hover:bg-gold-soft"
+            class="inline-flex min-h-11 items-center gap-2 rounded-full bg-cream px-5 text-sm font-semibold text-ink transition hover:bg-rose-soft"
           >
             <Icon name="map-pin" class="size-4" /> Open in Google Maps
           </a>

@@ -11,7 +11,7 @@ defineProps<{ items: ReadonlyArray<{ question: string; answer: string }> }>()
         <span>{{ item.question }}</span>
         <Icon
           name="i-lucide-plus"
-          class="size-5 shrink-0 text-gold-deep transition-transform group-open:rotate-45"
+          class="size-5 shrink-0 text-rose-deep transition-transform group-open:rotate-45"
         />
       </summary>
       <p class="pb-5 pr-9 text-sm leading-7 text-ink-soft">{{ item.answer }}</p>

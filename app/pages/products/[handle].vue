@@ -161,7 +161,7 @@ useJsonLd('product', () => {
             type="button"
             :class="[
               'size-20 overflow-hidden rounded-2xl bg-white p-2 ring-2',
-              i === active ? 'ring-gold' : 'ring-transparent'
+              i === active ? 'ring-rose' : 'ring-transparent'
             ]"
             :aria-label="`Photo ${i + 1}`"
             @click="active = i"
@@ -188,7 +188,7 @@ useJsonLd('product', () => {
           {{ isBeauty ? 'Beauty and Personal Care' : 'Baby & Kids' }}
         </p>
         <h1 class="mt-2 text-2xl leading-tight text-ink sm:text-[2rem]">{{ p.title }}</h1>
-        <p class="mt-3 text-2xl font-semibold text-gold-deep">
+        <p class="mt-3 text-2xl font-semibold text-rose-deep">
           {{ formatKes(variant.price.amount) }}
         </p>
         <p
@@ -214,7 +214,7 @@ useJsonLd('product', () => {
                 'min-h-11 rounded-full px-5 text-sm ring-1 transition disabled:opacity-40',
                 v.id === variantId
                   ? 'bg-ink text-cream ring-ink'
-                  : 'bg-white text-ink ring-line hover:ring-gold'
+                  : 'bg-white text-ink ring-line hover:ring-rose'
               ]"
               :aria-pressed="v.id === variantId"
               @click="variantId = v.id"
@@ -239,7 +239,7 @@ useJsonLd('product', () => {
           <button
             type="button"
             :disabled="!variant.available"
-            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream transition hover:bg-gold-deep disabled:opacity-50"
+            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream transition hover:bg-rose-deep disabled:opacity-50"
             @click="addToBag"
           >
             <Icon :name="added ? 'i-lucide-check' : 'i-lucide-shopping-bag'" class="size-4" />
@@ -259,7 +259,7 @@ useJsonLd('product', () => {
             :href="shareLink"
             target="_blank"
             rel="noopener"
-            class="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 font-semibold text-ink ring-1 ring-line hover:ring-gold"
+            class="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 font-semibold text-ink ring-1 ring-line hover:ring-rose"
           >
             <Icon name="share" class="size-4" /> Share on WhatsApp
           </a>
@@ -275,7 +275,7 @@ useJsonLd('product', () => {
           Added.
           <NuxtLink
             to="/bag"
-            class="font-semibold text-ink underline decoration-gold underline-offset-4"
+            class="font-semibold text-ink underline decoration-rose underline-offset-4"
             >View your bag</NuxtLink
           >
         </p>
@@ -283,7 +283,7 @@ useJsonLd('product', () => {
         <p class="mt-4 text-xs leading-5 text-ink-soft">
           Nothing is paid on this site. Our team confirms your order, delivery and payment on
           WhatsApp.
-          <NuxtLink to="/returns" class="underline decoration-gold underline-offset-2">Returns</NuxtLink>
+          <NuxtLink to="/returns" class="underline decoration-rose underline-offset-2">Returns</NuxtLink>
         </p>
 
         <div v-if="p.description" class="mt-6 border-t border-line pt-5">
@@ -311,7 +311,7 @@ useJsonLd('product', () => {
           <h3 class="text-base font-semibold text-ink">{{ list.title }}</h3>
           <ul class="mt-2 space-y-1.5 text-sm text-ink-soft">
             <li v-for="item in list.items" :key="item" class="flex gap-2">
-              <Icon name="i-lucide-check" class="mt-0.5 size-4 shrink-0 text-gold-deep" />{{
+              <Icon name="i-lucide-check" class="mt-0.5 size-4 shrink-0 text-rose-deep" />{{
                 item
               }}
             </li>

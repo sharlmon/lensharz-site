@@ -4,7 +4,7 @@
 import type { Avatar } from '~/components/AvatarGroup.vue'
 import { REVIEWS } from '~/data/reviews'
 
-const tones = ['mint', 'blush', 'gold'] as const
+const tones = ['mint', 'blush', 'rose'] as const
 const initials = (name: string) => name.split(/\s+/).slice(0, 2).map(part => part[0]?.toUpperCase()).join('')
 
 const avatars = computed<Avatar[]>(() =>
@@ -13,7 +13,7 @@ const avatars = computed<Avatar[]>(() =>
     : [
         { label: 'Nappies and baby care', icon: 'shopping-bag', tone: 'mint' },
         { label: 'Beauty favourites', icon: 'star', tone: 'blush' },
-        { label: 'Your review here', icon: 'i-lucide-plus', tone: 'gold' }
+        { label: 'Your review here', icon: 'i-lucide-plus', tone: 'rose' }
       ]
 )
 const writeLink = computed(() =>
@@ -27,12 +27,12 @@ const writeLink = computed(() =>
     <p class="text-sm leading-5 text-ink-soft">
       <template v-if="REVIEWS.length">
         <span class="block font-semibold text-ink">{{ REVIEWS.length }} customer {{ REVIEWS.length === 1 ? 'review' : 'reviews' }}</span>
-        <a href="#reviews" class="font-semibold text-gold-deep underline underline-offset-4">Read what they say</a>
+        <a href="#reviews" class="font-semibold text-rose-deep underline underline-offset-4">Read what they say</a>
       </template>
       <template v-else>
         <span class="block font-semibold text-ink">Bought from us?</span>
-        <a v-if="writeLink" :href="writeLink" target="_blank" rel="noopener" class="font-semibold text-gold-deep underline underline-offset-4">Be the first to review us</a>
-        <a v-else href="#reviews" class="font-semibold text-gold-deep underline underline-offset-4">Tell us how it went</a>
+        <a v-if="writeLink" :href="writeLink" target="_blank" rel="noopener" class="font-semibold text-rose-deep underline underline-offset-4">Be the first to review us</a>
+        <a v-else href="#reviews" class="font-semibold text-rose-deep underline underline-offset-4">Tell us how it went</a>
       </template>
     </p>
   </div>

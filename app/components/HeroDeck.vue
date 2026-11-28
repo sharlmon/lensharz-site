@@ -15,15 +15,15 @@ export interface DeckCard {
   fit: 'cover' | 'pack'
   position?: string
   /** The shop colour of the card's text panel. */
-  tone: 'mint' | 'blush' | 'gold'
+  tone: 'mint' | 'blush' | 'rose'
 }
 
 const props = defineProps<{ cards: DeckCard[] }>()
 
 const TONES = {
-  mint: { panel: 'bg-mint', accent: 'text-mint-deep' },
-  blush: { panel: 'bg-blush', accent: 'text-blush-deep' },
-  gold: { panel: 'bg-gold-soft', accent: 'text-gold-deep' }
+  mint: { badge: 'bg-mint-deep', panel: 'bg-mint', accent: 'text-mint-deep' },
+  blush: { badge: 'bg-blush-deep', panel: 'bg-blush', accent: 'text-blush-deep' },
+  rose: { badge: 'bg-ink', panel: 'bg-white', accent: 'text-rose-deep' }
 } as const
 
 const front = ref(0)
@@ -97,7 +97,7 @@ const focusOut = (e: FocusEvent) => {
             class="absolute inset-0 size-full object-contain px-4 pb-3 pt-12"
           />
           <img v-else :src="card.image" alt="" width="720" height="900" class="absolute inset-0 size-full object-cover" :style="{ objectPosition: card.position }" />
-          <span class="absolute left-3 top-3 rounded-full bg-gold-deep px-3 py-1 text-xs font-semibold text-white ring-2 ring-white">{{ card.badge }}</span>
+          <span :class="['absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold text-white ring-2 ring-white', TONES[card.tone].badge]">{{ card.badge }}</span>
         </div>
 
         <!-- solid text panel in the section's colour -->
@@ -108,7 +108,7 @@ const focusOut = (e: FocusEvent) => {
           <NuxtLink
             :to="card.to"
             :tabindex="place(i) === 0 ? 0 : -1"
-            class="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-cream transition hover:bg-gold-deep"
+            class="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-cream transition hover:bg-rose-deep"
           >
             {{ card.button }} <Icon name="arrow-right" class="size-4" />
           </NuxtLink>
@@ -120,11 +120,11 @@ const focusOut = (e: FocusEvent) => {
     </div>
 
     <div class="relative z-30 mx-auto -mt-3 flex w-fit items-center gap-1 rounded-full bg-white p-1 text-ink shadow-md ring-1 ring-line">
-      <button type="button" class="grid size-9 place-items-center rounded-full hover:bg-gold-soft" aria-label="Previous card" @click="manual(-1)">
+      <button type="button" class="grid size-9 place-items-center rounded-full hover:bg-rose-soft" aria-label="Previous card" @click="manual(-1)">
         <Icon name="arrow-right" class="size-4 rotate-180" />
       </button>
       <span class="min-w-12 text-center text-xs font-semibold tabular-nums" aria-live="polite">{{ front + 1 }} / {{ count }}</span>
-      <button type="button" class="grid size-9 place-items-center rounded-full hover:bg-gold-soft" aria-label="Next card" @click="manual(1)">
+      <button type="button" class="grid size-9 place-items-center rounded-full hover:bg-rose-soft" aria-label="Next card" @click="manual(1)">
         <Icon name="arrow-right" class="size-4" />
       </button>
     </div>
@@ -139,16 +139,16 @@ const focusOut = (e: FocusEvent) => {
 .deck-0 {
   z-index: 20;
   transform: translateX(-50%);
-  box-shadow: 0 24px 44px -24px rgba(43, 36, 32, 0.45);
+  box-shadow: 0 24px 44px -24px rgba(18, 60, 62, 0.45);
 }
 .deck-1 {
   z-index: 10;
   transform: translateX(-31%) translateY(7%) rotate(8deg) scale(0.87);
-  box-shadow: 0 14px 26px -20px rgba(43, 36, 32, 0.35);
+  box-shadow: 0 14px 26px -20px rgba(18, 60, 62, 0.35);
 }
 .deck-2 {
   z-index: 9;
   transform: translateX(-69%) translateY(7%) rotate(-8deg) scale(0.87);
-  box-shadow: 0 14px 26px -20px rgba(43, 36, 32, 0.35);
+  box-shadow: 0 14px 26px -20px rgba(18, 60, 62, 0.35);
 }
 </style>

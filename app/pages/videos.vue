@@ -38,7 +38,7 @@ const order = computed(() => shopMessageLink('Hello Lensharz, I saw your video a
           :href="`https://www.tiktok.com/@${TIKTOK_HANDLE}`"
           target="_blank"
           rel="noopener"
-          class="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-cream hover:bg-gold-deep"
+          class="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-cream hover:bg-rose-deep"
         >
           <Icon name="tiktok" class="size-4" /> Follow on TikTok
         </a>

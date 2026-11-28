@@ -7,7 +7,7 @@ import { VIDEOS } from '~/data/social'
   <section v-if="VIDEOS.length" class="mx-auto mt-12 max-w-6xl px-4 sm:px-6" aria-labelledby="videos-title">
     <div class="flex flex-wrap items-baseline justify-between gap-3">
       <h2 id="videos-title" class="text-2xl sm:text-[1.75rem]">Watch Lensharz</h2>
-      <NuxtLink to="/videos" class="text-sm font-semibold text-gold-deep hover:text-ink">All videos →</NuxtLink>
+      <NuxtLink to="/videos" class="text-sm font-semibold text-rose-deep hover:text-ink">All videos →</NuxtLink>
     </div>
     <VideoList :videos="VIDEOS.slice(0, 5)" layout="row" class="mt-4" />
   </section>

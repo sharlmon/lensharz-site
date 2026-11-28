@@ -68,7 +68,7 @@ const send = async () => {
                 class="line-clamp-2 text-sm font-medium text-ink"
                 >{{ line.title }}</NuxtLink
               >
-              <p class="mt-1 font-display font-semibold text-gold-deep">
+              <p class="mt-1 font-display font-semibold text-rose-deep">
                 {{ formatKes(line.price) }}
               </p>
               <div class="mt-auto flex items-center gap-2 pt-2">

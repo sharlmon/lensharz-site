@@ -4,21 +4,21 @@
 @import '@fontsource-variable/fraunces/opsz-italic.css';
 @import 'leaflet/dist/leaflet.css';
 
-/* Lensharz: warm, soft and trustworthy. Gold from the logo on cream, soft pink for beauty, mint for baby.
-   Text colours are checked against the cream background for at least 4.5:1 contrast. */
+/* Lensharz: soft pink and mint on a blush white, with deep teal for text and buttons.
+   Text colours are checked against their backgrounds for at least 4.5:1 contrast. */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Fraunces Variable', ui-serif, Georgia, serif;
 
-  --color-cream: #fbf7f0;
-  --color-cream-deep: #f4ece0;
-  --color-ink: #2b2420;
-  --color-ink-soft: #5e534b;
-  --color-line: #e6dccd;
+  --color-cream: #fffafb;
+  --color-cream-deep: #fceef2;
+  --color-ink: #123c3e;
+  --color-ink-soft: #4a6567;
+  --color-line: #efdde3;
 
-  --color-gold: #b08a3e;
-  --color-gold-deep: #7d5f22;
-  --color-gold-soft: #f2e6cc;
+  --color-rose: #d9809c;
+  --color-rose-deep: #a02f5b;
+  --color-rose-soft: #fde3ec;
 
   --color-blush: #fbe3ea;
   --color-blush-deep: #8c2f50;
@@ -74,7 +74,7 @@
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold-deep);
+  outline: 2px solid var(--color-rose-deep);
   outline-offset: 3px;
 }
 
@@ -92,9 +92,9 @@
   width: 34px;
   height: 34px;
   border-radius: 50% 50% 50% 0;
-  background: var(--color-gold-deep);
+  background: var(--color-rose-deep);
   transform: rotate(-45deg);
-  box-shadow: 0 6px 14px -4px rgba(43, 36, 32, 0.5);
+  box-shadow: 0 6px 14px -4px rgba(18, 60, 62, 0.5);
   display: grid;
   place-items: center;
   border: 2px solid white;

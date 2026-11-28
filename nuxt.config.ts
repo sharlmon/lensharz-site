@@ -40,7 +40,7 @@ export default defineNuxtConfig({
         { property: 'og:image', content: `${siteUrl}/og-default.jpg` },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'referrer', content: 'strict-origin-when-cross-origin' },
-        { name: 'theme-color', content: '#fbf7f0' },
+        { name: 'theme-color', content: '#fffafb' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' }
       ],
       link: [

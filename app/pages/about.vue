@@ -13,7 +13,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
   <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
     <div class="grid gap-10 md:grid-cols-[1.1fr_1fr] md:items-center">
       <div>
-        <p class="eyebrow text-gold-deep">Visit us</p>
+        <p class="eyebrow text-rose-deep">Visit us</p>
         <h1 class="mt-3 text-4xl text-ink sm:text-5xl">Lensharz, Revlon Plaza</h1>
         <p class="mt-5 max-w-lg leading-7 text-ink-soft">
           Lensharz is a baby and beauty shop in Nairobi, part of Hodari Stores. We stock nappies,
@@ -23,26 +23,26 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
         <dl class="mt-8 space-y-4">
           <div class="flex gap-4">
             <dt
-              class="grid size-11 shrink-0 place-items-center rounded-full bg-gold-soft text-gold-deep"
+              class="grid size-11 shrink-0 place-items-center rounded-full bg-rose-soft text-rose-deep"
             >
               <Icon name="i-lucide-map-pin" class="size-5" /><span class="sr-only">Address</span>
             </dt>
             <dd class="pt-2.5 text-ink">
               {{ SHOP.address }} (CBD)
-              <a :href="SHOP.mapsUrl" target="_blank" rel="noopener" class="ml-1 font-semibold underline decoration-gold underline-offset-4">Open in Google Maps</a>
+              <a :href="SHOP.mapsUrl" target="_blank" rel="noopener" class="ml-1 font-semibold underline decoration-rose underline-offset-4">Open in Google Maps</a>
             </dd>
           </div>
           <div class="flex gap-4">
-            <dt class="grid size-11 shrink-0 place-items-center rounded-full bg-gold-soft text-gold-deep">
+            <dt class="grid size-11 shrink-0 place-items-center rounded-full bg-rose-soft text-rose-deep">
               <Icon name="phone" class="size-5" /><span class="sr-only">Phone</span>
             </dt>
             <dd class="pt-2.5">
-              <a :href="SHOP.phone.href" class="font-semibold text-ink underline decoration-gold underline-offset-4">{{ SHOP.phone.display }}</a>
+              <a :href="SHOP.phone.href" class="font-semibold text-ink underline decoration-rose underline-offset-4">{{ SHOP.phone.display }}</a>
             </dd>
           </div>
           <div class="flex gap-4">
             <dt
-              class="grid size-11 shrink-0 place-items-center rounded-full bg-gold-soft text-gold-deep"
+              class="grid size-11 shrink-0 place-items-center rounded-full bg-rose-soft text-rose-deep"
             >
               <Icon name="whatsapp" class="size-5" /><span class="sr-only"
                 >WhatsApp</span
@@ -54,7 +54,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
                 :href="contact.whatsapp_url"
                 target="_blank"
                 rel="noopener"
-                class="font-semibold text-ink underline decoration-gold underline-offset-4"
+                class="font-semibold text-ink underline decoration-rose underline-offset-4"
                 >Message us on WhatsApp</a
               >
               <span v-else class="text-ink-soft">WhatsApp coming soon</span>
@@ -68,7 +68,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
             :href="social.url"
             target="_blank"
             rel="noopener"
-            class="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-ink ring-1 ring-line transition hover:ring-gold"
+            class="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-ink ring-1 ring-line transition hover:ring-rose"
           >
             <Icon :name="social.icon" class="size-4" /> {{ social.name }}
           </a>

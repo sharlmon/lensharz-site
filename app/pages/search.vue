@@ -23,7 +23,7 @@ const submit = () => router.replace({ query: term.value.trim() ? { q: term.value
         type="search"
         maxlength="120"
         placeholder="Nappies, wipes, face wash…"
-        class="min-h-12 flex-1 rounded-full border-0 bg-white px-5 text-ink ring-1 ring-line placeholder:text-ink-soft/70 focus:ring-2 focus:ring-gold"
+        class="min-h-12 flex-1 rounded-full border-0 bg-white px-5 text-ink ring-1 ring-line placeholder:text-ink-soft/70 focus:ring-2 focus:ring-rose"
       />
       <button
         type="submit"

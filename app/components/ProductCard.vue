@@ -12,7 +12,7 @@ const isBeauty = computed(() => props.product.category?.handle === 'beauty-perso
 <template>
   <NuxtLink
     :to="`/products/${product.handle}`"
-    class="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-line transition hover:ring-gold/60 hover:shadow-[0_12px_28px_-18px_rgba(43,36,32,0.45)]"
+    class="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-line transition hover:ring-rose/60 hover:shadow-[0_12px_28px_-18px_rgba(18,60,62,0.45)]"
   >
     <div class="relative aspect-square overflow-hidden bg-white">
       <img
@@ -37,7 +37,7 @@ const isBeauty = computed(() => props.product.category?.handle === 'beauty-perso
         {{ isBeauty ? 'Beauty' : 'Baby' }}
       </p>
       <h3 class="line-clamp-2 font-sans text-[13px] font-medium leading-snug text-ink sm:text-sm">{{ product.title }}</h3>
-      <p class="mt-auto pt-1 text-[15px] font-semibold text-gold-deep">{{ price }}</p>
+      <p class="mt-auto pt-1 text-[15px] font-semibold text-rose-deep">{{ price }}</p>
     </div>
   </NuxtLink>
 </template>

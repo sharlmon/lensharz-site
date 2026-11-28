@@ -42,7 +42,7 @@ const links = [
           :key="link.to"
           :to="link.to"
           class="rounded-full px-4 py-2 text-sm font-medium text-ink-soft transition hover:bg-cream-deep hover:text-ink"
-          active-class="!bg-gold-soft !text-ink"
+          active-class="!bg-rose-soft !text-ink"
           >{{ link.label }}</NuxtLink
         >
       </nav>
@@ -63,7 +63,7 @@ const links = [
           <ClientOnly>
             <span
               v-if="count"
-              class="absolute right-1 top-1 grid min-w-5 place-items-center rounded-full bg-gold-deep px-1 text-[11px] font-semibold text-white"
+              class="absolute right-1 top-1 grid min-w-5 place-items-center rounded-full bg-rose-deep px-1 text-[11px] font-semibold text-white"
               >{{ count }}</span
             >
           </ClientOnly>

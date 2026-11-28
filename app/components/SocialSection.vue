@@ -35,7 +35,7 @@ const loadTikTok = async () => {
         <button
           v-if="!showTikTok"
           type="button"
-          class="mt-4 min-h-11 w-full rounded-full bg-cream text-sm font-semibold text-ink ring-1 ring-line hover:ring-gold"
+          class="mt-4 min-h-11 w-full rounded-full bg-cream text-sm font-semibold text-ink ring-1 ring-line hover:ring-rose"
           @click="loadTikTok"
         >
           Show our latest videos
@@ -55,14 +55,14 @@ const loadTikTok = async () => {
           </div>
         </div>
         <template v-if="posts.length">
-          <button v-if="!showInstagram" type="button" class="mt-4 min-h-11 w-full rounded-full bg-cream text-sm font-semibold text-ink ring-1 ring-line hover:ring-gold" @click="showInstagram = true">
+          <button v-if="!showInstagram" type="button" class="mt-4 min-h-11 w-full rounded-full bg-cream text-sm font-semibold text-ink ring-1 ring-line hover:ring-rose" @click="showInstagram = true">
             Show our posts
           </button>
           <div v-else class="mt-3 grid gap-3">
             <iframe v-for="url in posts" :key="url" :src="`${url.replace(/\/?$/, '/')}embed`" title="Instagram post" loading="lazy" class="h-[520px] w-full rounded-xl border-0" />
           </div>
         </template>
-        <a :href="instagram.url" target="_blank" rel="noopener" class="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-cream text-sm font-semibold text-ink ring-1 ring-line hover:ring-gold">
+        <a :href="instagram.url" target="_blank" rel="noopener" class="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-cream text-sm font-semibold text-ink ring-1 ring-line hover:ring-rose">
           Follow us on Instagram
         </a>
       </div>
