@@ -40,7 +40,7 @@ export default defineNuxtConfig({
       ]
     }
   },
-  nitro: { prerender: { crawlLinks: true, routes: ['/', '/baby', '/beauty', '/about', '/search', '/bag'], failOnError: false } },
+  nitro: { prerender: { crawlLinks: true, routes: ['/', '/baby', '/beauty', '/about', '/search', '/bag', '/delivery', '/returns', '/privacy'], failOnError: false } },
   // Local work: the dev server forwards catalogue calls to the live API (no CORS needed).
   $development: {
     runtimeConfig: { public: { catalogueApi: '' } },

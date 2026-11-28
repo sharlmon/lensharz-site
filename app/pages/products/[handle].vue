@@ -203,6 +203,9 @@ useSeoMeta({
         <p class="mt-4 text-xs leading-5 text-ink-soft">
           Nothing is paid on this site. Our team confirms your order, delivery and payment on
           WhatsApp.
+          <NuxtLink to="/delivery" class="underline decoration-gold underline-offset-2">Delivery</NuxtLink>
+          ·
+          <NuxtLink to="/returns" class="underline decoration-gold underline-offset-2">Returns</NuxtLink>
         </p>
 
         <div v-if="p.description" class="mt-6 border-t border-line pt-5">

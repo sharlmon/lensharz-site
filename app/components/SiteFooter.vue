@@ -4,7 +4,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
 
 <template>
   <footer class="mt-14 bg-ink text-cream">
-    <div class="mx-auto grid max-w-6xl gap-7 px-4 py-9 sm:grid-cols-3 sm:px-6">
+    <div class="mx-auto grid max-w-6xl gap-7 px-4 py-9 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
       <div>
         <p class="font-display text-2xl">Lensharz</p>
         <p class="mt-3 max-w-xs text-sm leading-6 text-cream/75">
@@ -19,6 +19,14 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
             <NuxtLink to="/beauty" class="hover:text-gold-soft">Beauty and Personal Care</NuxtLink>
           </li>
           <li><NuxtLink to="/search" class="hover:text-gold-soft">Search</NuxtLink></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft">Help</p>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><NuxtLink to="/delivery" class="hover:text-gold-soft">Delivery and pickup</NuxtLink></li>
+          <li><NuxtLink to="/returns" class="hover:text-gold-soft">Returns and refunds</NuxtLink></li>
+          <li><NuxtLink to="/privacy" class="hover:text-gold-soft">Privacy</NuxtLink></li>
         </ul>
       </div>
       <div>
