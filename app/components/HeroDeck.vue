@@ -14,9 +14,17 @@ export interface DeckCard {
   /** "cover" fills the card with the picture; "pack" shows a product pack whole on a soft colour. */
   fit: 'cover' | 'pack'
   position?: string
+  /** The shop colour of the card's text panel. */
+  tone: 'sage' | 'blush' | 'gold'
 }
 
 const props = defineProps<{ cards: DeckCard[] }>()
+
+const TONES = {
+  sage: { panel: 'bg-sage', accent: 'text-sage-deep' },
+  blush: { panel: 'bg-blush', accent: 'text-blush-deep' },
+  gold: { panel: 'bg-gold-soft', accent: 'text-gold-deep' }
+} as const
 
 const front = ref(0)
 const count = computed(() => props.cards.length)
@@ -72,41 +80,51 @@ const focusOut = (e: FocusEvent) => {
       <article
         v-for="(card, i) in cards"
         :key="card.to"
-        :class="['deck-card absolute left-1/2 top-0 h-[92%] w-[66%] overflow-hidden rounded-3xl bg-ink ring-1 ring-white/60', `deck-${place(i)}`]"
+        :class="['deck-card absolute left-1/2 top-0 flex h-[92%] w-[66%] flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-line', `deck-${place(i)}`]"
         :aria-hidden="place(i) !== 0"
         :aria-label="`${i + 1} of ${count}: ${card.title}`"
       >
-        <div v-if="card.fit === 'pack'" class="absolute inset-0 bg-gradient-to-b from-sage to-cream">
-          <img :src="resized(card.image, 480)" :srcset="srcset(card.image, 480)" alt="" width="480" height="600" :fetchpriority="i === 0 ? 'high' : 'auto'" class="absolute inset-x-5 top-12 h-[46%] w-[calc(100%-2.5rem)] rounded-2xl bg-white object-contain p-3 shadow-sm" />
+        <!-- picture -->
+        <div class="relative min-h-0 flex-1 overflow-hidden bg-white">
+          <img
+            v-if="card.fit === 'pack'"
+            :src="resized(card.image, 480)"
+            :srcset="srcset(card.image, 480)"
+            alt=""
+            width="480"
+            height="480"
+            :fetchpriority="i === 0 ? 'high' : 'auto'"
+            class="absolute inset-0 size-full object-contain px-4 pb-3 pt-12"
+          />
+          <img v-else :src="card.image" alt="" width="720" height="900" class="absolute inset-0 size-full object-cover" :style="{ objectPosition: card.position }" />
+          <span class="absolute left-3 top-3 rounded-full bg-gold-deep px-3 py-1 text-xs font-semibold text-white ring-2 ring-white">{{ card.badge }}</span>
         </div>
-        <img v-else :src="card.image" alt="" width="720" height="900" class="absolute inset-0 size-full object-cover" :style="{ objectPosition: card.position }" />
 
-        <span class="absolute left-3 top-3 rounded-full bg-gold-deep px-3 py-1 text-xs font-semibold text-white shadow ring-1 ring-white/50">{{ card.badge }}</span>
-
-        <div class="absolute inset-x-0 bottom-0 border-t border-white/20 bg-black/60 p-4 text-white backdrop-blur-sm">
-          <p class="font-display text-xl leading-tight">{{ card.title }}</p>
-          <p class="mt-1 text-[13px] font-semibold text-gold-soft">{{ card.accent }}</p>
-          <p class="mt-1 flex items-center gap-1.5 text-xs text-white/80"><Icon :name="card.icon" class="size-3.5 shrink-0" />{{ card.detail }}</p>
+        <!-- solid text panel in the section's colour -->
+        <div :class="['border-t border-line px-4 pb-4 pt-3', TONES[card.tone].panel]">
+          <p class="font-display text-xl leading-tight text-ink">{{ card.title }}</p>
+          <p :class="['mt-0.5 text-[13px] font-semibold', TONES[card.tone].accent]">{{ card.accent }}</p>
+          <p class="mt-1 flex items-center gap-1.5 text-xs text-ink-soft"><Icon :name="card.icon" class="size-3.5 shrink-0" />{{ card.detail }}</p>
           <NuxtLink
             :to="card.to"
             :tabindex="place(i) === 0 ? 0 : -1"
-            class="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full bg-cream px-4 text-sm font-semibold text-ink transition hover:bg-gold-soft"
+            class="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-cream transition hover:bg-gold-deep"
           >
             {{ card.button }} <Icon name="arrow-right" class="size-4" />
           </NuxtLink>
         </div>
 
         <!-- a card at the back: tapping anywhere on it brings it to the front -->
-        <button v-if="place(i) !== 0" type="button" tabindex="-1" class="absolute inset-0 cursor-pointer bg-black/35" :aria-label="`Show ${card.title}`" @click="manual(place(i) === 1 ? 1 : -1)" />
+        <button v-if="place(i) !== 0" type="button" tabindex="-1" class="absolute inset-0 cursor-pointer bg-cream/45" :aria-label="`Show ${card.title}`" @click="manual(place(i) === 1 ? 1 : -1)" />
       </article>
     </div>
 
-    <div class="relative z-30 mx-auto -mt-3 flex w-fit items-center gap-1 rounded-full bg-ink/85 p-1 text-cream shadow-lg">
-      <button type="button" class="grid size-9 place-items-center rounded-full hover:bg-white/15" aria-label="Previous card" @click="manual(-1)">
+    <div class="relative z-30 mx-auto -mt-3 flex w-fit items-center gap-1 rounded-full bg-white p-1 text-ink shadow-md ring-1 ring-line">
+      <button type="button" class="grid size-9 place-items-center rounded-full hover:bg-gold-soft" aria-label="Previous card" @click="manual(-1)">
         <Icon name="arrow-right" class="size-4 rotate-180" />
       </button>
       <span class="min-w-12 text-center text-xs font-semibold tabular-nums" aria-live="polite">{{ front + 1 }} / {{ count }}</span>
-      <button type="button" class="grid size-9 place-items-center rounded-full hover:bg-white/15" aria-label="Next card" @click="manual(1)">
+      <button type="button" class="grid size-9 place-items-center rounded-full hover:bg-gold-soft" aria-label="Next card" @click="manual(1)">
         <Icon name="arrow-right" class="size-4" />
       </button>
     </div>
@@ -121,16 +139,16 @@ const focusOut = (e: FocusEvent) => {
 .deck-0 {
   z-index: 20;
   transform: translateX(-50%);
-  box-shadow: 0 28px 50px -22px rgba(43, 36, 32, 0.6);
+  box-shadow: 0 24px 44px -24px rgba(43, 36, 32, 0.45);
 }
 .deck-1 {
   z-index: 10;
   transform: translateX(-31%) translateY(7%) rotate(8deg) scale(0.87);
-  box-shadow: 0 18px 30px -20px rgba(43, 36, 32, 0.5);
+  box-shadow: 0 14px 26px -20px rgba(43, 36, 32, 0.35);
 }
 .deck-2 {
   z-index: 9;
   transform: translateX(-69%) translateY(7%) rotate(-8deg) scale(0.87);
-  box-shadow: 0 18px 30px -20px rgba(43, 36, 32, 0.5);
+  box-shadow: 0 14px 26px -20px rgba(43, 36, 32, 0.35);
 }
 </style>
