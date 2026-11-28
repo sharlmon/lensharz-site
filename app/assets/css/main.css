@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
+
+/* Lensharz: warm, soft and trustworthy. Gold from the logo on cream, blush for beauty, sage for baby.
+   Text colours are checked against the cream background for at least 4.5:1 contrast. */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Fraunces Variable', ui-serif, Georgia, serif;
+
+  --color-cream: #fbf7f0;
+  --color-cream-deep: #f4ece0;
+  --color-ink: #2b2420;
+  --color-ink-soft: #5e534b;
+  --color-line: #e6dccd;
+
+  --color-gold: #b08a3e;
+  --color-gold-deep: #7d5f22;
+  --color-gold-soft: #f2e6cc;
+
+  --color-blush: #f6e4de;
+  --color-blush-deep: #9c4f45;
+  --color-sage: #e4ebdf;
+  --color-sage-deep: #4f6648;
+}
+
+html {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

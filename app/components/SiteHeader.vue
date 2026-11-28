@@ -1,0 +1,82 @@
+<script setup lang="ts">
+const { count } = useBag()
+const open = ref(false)
+const route = useRoute()
+watch(
+  () => route.fullPath,
+  () => (open.value = false)
+)
+const links = [
+  { to: '/baby', label: 'Baby & Kids' },
+  { to: '/beauty', label: 'Beauty' },
+  { to: '/about', label: 'Visit us' }
+]
+</script>
+
+<template>
+  <header class="sticky top-0 z-40 border-b border-line bg-cream/90 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:h-20 sm:px-6">
+      <button
+        type="button"
+        class="-ml-2 grid size-11 place-items-center rounded-full text-ink md:hidden"
+        :aria-expanded="open"
+        aria-label="Menu"
+        @click="open = !open"
+      >
+        <UIcon :name="open ? 'i-lucide-x' : 'i-lucide-menu'" class="size-6" />
+      </button>
+      <NuxtLink to="/" class="flex items-center gap-3" aria-label="Lensharz home">
+        <img
+          :src="asset('brands/lensharz-logo-v1-160.webp')"
+          alt=""
+          width="44"
+          height="44"
+          class="size-10 rounded-full sm:size-11"
+        />
+        <span class="font-display text-2xl font-semibold tracking-tight text-ink">Lensharz</span>
+      </NuxtLink>
+      <nav class="ml-8 hidden gap-1 md:flex" aria-label="Main">
+        <NuxtLink
+          v-for="link in links"
+          :key="link.to"
+          :to="link.to"
+          class="rounded-full px-4 py-2 text-sm font-medium text-ink-soft transition hover:bg-cream-deep hover:text-ink"
+          active-class="!bg-gold-soft !text-ink"
+          >{{ link.label }}</NuxtLink
+        >
+      </nav>
+      <div class="ml-auto flex items-center gap-1">
+        <NuxtLink
+          to="/search"
+          class="grid size-11 place-items-center rounded-full text-ink hover:bg-cream-deep"
+          aria-label="Search"
+        >
+          <UIcon name="i-lucide-search" class="size-5" />
+        </NuxtLink>
+        <NuxtLink
+          to="/bag"
+          class="relative grid size-11 place-items-center rounded-full text-ink hover:bg-cream-deep"
+          :aria-label="`Bag, ${count} items`"
+        >
+          <UIcon name="i-lucide-shopping-bag" class="size-5" />
+          <ClientOnly>
+            <span
+              v-if="count"
+              class="absolute right-1 top-1 grid min-w-5 place-items-center rounded-full bg-gold-deep px-1 text-[11px] font-semibold text-white"
+              >{{ count }}</span
+            >
+          </ClientOnly>
+        </NuxtLink>
+      </div>
+    </div>
+    <nav v-if="open" class="border-t border-line bg-cream px-4 pb-4 md:hidden" aria-label="Main">
+      <NuxtLink
+        v-for="link in links"
+        :key="link.to"
+        :to="link.to"
+        class="block border-b border-line py-4 font-display text-xl text-ink"
+        >{{ link.label }}</NuxtLink
+      >
+    </nav>
+  </header>
+</template>

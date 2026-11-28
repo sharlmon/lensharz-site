@@ -1,0 +1,47 @@
+<script setup lang="ts">
+const contact = computed(() => ({ whatsapp_url: contactLink() }))
+</script>
+
+<template>
+  <footer class="mt-24 bg-ink text-cream">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-3 sm:px-6">
+      <div>
+        <p class="font-display text-2xl">Lensharz</p>
+        <p class="mt-3 max-w-xs text-sm leading-6 text-cream/75">
+          Baby essentials and beauty favourites, chosen with care in Nairobi.
+        </p>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft">Shop</p>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><NuxtLink to="/baby" class="hover:text-gold-soft">Baby &amp; Kids</NuxtLink></li>
+          <li>
+            <NuxtLink to="/beauty" class="hover:text-gold-soft">Beauty and Personal Care</NuxtLink>
+          </li>
+          <li><NuxtLink to="/search" class="hover:text-gold-soft">Search</NuxtLink></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft">
+          Visit or message us
+        </p>
+        <p class="mt-4 text-sm leading-6">{{ SHOP.address }}</p>
+        <a
+          v-if="contact?.whatsapp_url"
+          :href="contact.whatsapp_url"
+          target="_blank"
+          rel="noopener"
+          class="mt-3 inline-flex items-center gap-2 text-sm font-semibold hover:text-gold-soft"
+        >
+          <UIcon name="i-lucide-message-circle" class="size-4" /> Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="border-t border-cream/10">
+      <p class="mx-auto max-w-6xl px-4 py-5 text-xs text-cream/60 sm:px-6">
+        © {{ new Date().getFullYear() }} Lensharz, part of {{ SHOP.partOf }}. Prices in Kenyan
+        shillings.
+      </p>
+    </div>
+  </footer>
+</template>
