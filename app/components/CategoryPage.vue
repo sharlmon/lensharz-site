@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ProductCard as Card } from '~/utils/types'
+import { BEAUTY_NEEDS, BEAUTY_TAGS, NAPPY_SIZES, nappySize } from '~/data/products'
 
 const props = defineProps<{
   category: 'baby-kids' | 'beauty-personal-care'
@@ -23,7 +24,7 @@ const sort = computed(() =>
 const { data: filters } = await useLiveData(`filters-${props.category}`, () => getFilters(props.category))
 const { data: page, status } = await useLiveData(
   () => `list-${props.category}-${brand.value ?? ''}-${sort.value}`,
-  () => searchCatalogue({ category: props.category, brand: brand.value, sort: sort.value, limit: 24 })
+  () => searchCatalogue({ category: props.category, brand: brand.value, sort: sort.value, limit: 100 })
 )
 
 const extra = ref<Card[]>([])
@@ -45,7 +46,7 @@ const loadMore = async () => {
       category: props.category,
       brand: brand.value,
       sort: sort.value,
-      limit: 24,
+      limit: 100,
       cursor: cursor.value
     })
     extra.value.push(...next.items)
@@ -54,7 +55,32 @@ const loadMore = async () => {
     loadingMore.value = false
   }
 }
-const products = computed(() => [...(page.value?.items ?? []), ...extra.value])
+const loaded = computed(() => [...(page.value?.items ?? []), ...extra.value])
+
+// Extra filters: nappies by size, beauty by what the pack says it is for.
+const size = computed(() => Number(route.query.size) || undefined)
+const need = computed(() => BEAUTY_NEEDS.find(n => n.key === route.query.need)?.key)
+const sizeOptions = computed(() =>
+  props.category === 'baby-kids'
+    ? NAPPY_SIZES.map(s => s.size).filter(n => loaded.value.some(p => nappySize(p.title) === n))
+    : []
+)
+const needOptions = computed(() =>
+  props.category === 'beauty-personal-care'
+    ? BEAUTY_NEEDS.filter(n => loaded.value.some(p => BEAUTY_TAGS[p.handle]?.includes(n.key)))
+    : []
+)
+const products = computed(() =>
+  loaded.value.filter(
+    p =>
+      (props.category !== 'baby-kids' || !size.value || nappySize(p.title) === size.value) &&
+      (props.category !== 'beauty-personal-care' || !need.value || BEAUTY_TAGS[p.handle]?.includes(need.value))
+  )
+)
+const chip = (active: boolean) => [
+  'shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ring-1 transition',
+  active ? `${toneClasses.value} ring-transparent` : 'bg-white text-ink-soft ring-line hover:ring-gold'
+]
 
 const setQuery = (patch: Record<string, string | undefined>) =>
   router.replace({ query: { ...route.query, ...patch } })
@@ -138,6 +164,30 @@ const toneClasses = computed(() =>
         </label>
       </div>
 
+      <div
+        v-if="sizeOptions.length || needOptions.length"
+        class="-mx-4 mb-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+        role="group"
+        :aria-label="sizeOptions.length ? 'Nappy size' : 'Skin need'"
+      >
+        <span class="eyebrow shrink-0 text-ink-soft">{{ sizeOptions.length ? 'Size' : 'For' }}</span>
+        <button type="button" :class="chip(sizeOptions.length ? !size : !need)" @click="setQuery({ size: undefined, need: undefined })">
+          Any
+        </button>
+        <button v-for="n in sizeOptions" :key="`s${n}`" type="button" :class="chip(size === n)" :aria-pressed="size === n" @click="setQuery({ size: String(n) })">
+          {{ n }}
+        </button>
+        <button v-for="n in needOptions" :key="n.key" type="button" :class="chip(need === n.key)" :aria-pressed="need === n.key" @click="setQuery({ need: n.key })">
+          {{ n.label }}
+        </button>
+        <NuxtLink
+          v-if="sizeOptions.length"
+          to="/size-guide"
+          class="ml-auto shrink-0 text-sm font-semibold text-gold-deep underline underline-offset-4"
+          >Which size?</NuxtLink
+        >
+      </div>
+
       <p v-if="status === 'error'" class="py-10 text-center text-ink-soft">
         We could not load the products. Please try again shortly.
       </p>
@@ -145,7 +195,7 @@ const toneClasses = computed(() =>
         v-else-if="!products.length && status !== 'pending'"
         class="py-10 text-center text-ink-soft"
       >
-        No products here yet.
+        {{ size || need ? 'Nothing matches this filter yet. Try "Any".' : 'No products here yet.' }}
       </p>
       <div v-else class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <ProductCard v-for="product in products" :key="product.id" :product="product" />

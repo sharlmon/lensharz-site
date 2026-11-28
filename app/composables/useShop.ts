@@ -48,3 +48,10 @@ export const orderLink = async (items: { handle: string; variantId: string; quan
   if (!link) throw new Error('no-number')
   return link
 }
+
+/** A WhatsApp message to the shop (null while no number is set). */
+export const shopMessageLink = (message: string) => whatsappLink(message)
+
+/** The public address of a page on this site, for sharing. */
+export const publicUrl = (path: string) =>
+  `${String(useRuntimeConfig().public.siteUrl).replace(/\/$/, '')}${path.startsWith('/') ? path : `/${path}`}`

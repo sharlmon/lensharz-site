@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const counting = Boolean(useRuntimeConfig().public.goatcounter)
+
 useSeoMeta({
   title: 'Privacy | Lensharz',
   description: 'What information the Lensharz website and team collect, why, who sees it, how long it is kept and your rights under the Kenya Data Protection Act, 2019.'
@@ -15,7 +17,9 @@ useSeoMeta({
     <section>
       <h2>What we collect</h2>
       <ul>
-        <li><strong>When you browse:</strong> this website has no accounts, no sign-in and no advertising or analytics cookies. Like every website, the services that deliver it see basic technical information, such as your IP address and browser, to run it securely.</li>
+        <li><strong>When you browse:</strong> this website has no accounts, no sign-in and no advertising or tracking cookies. Like every website, the services that deliver it see basic technical information, such as your IP address and browser, to run it securely.</li>
+        <li v-if="counting"><strong>Visitor counts:</strong> we count page visits with GoatCounter, which uses no cookies and does not identify you. It receives the page address, the page you came from and basic browser details. It is off if your browser asks sites not to track you.</li>
+        <li><strong>TikTok and Instagram:</strong> their videos and posts load only when you tap to show them. Those companies then process your data under their own terms.</li>
         <li><strong>Your bag:</strong> the products you add are saved only in your own browser on your device. They are not sent to us until you choose to send the order.</li>
         <li><strong>When you order on WhatsApp:</strong> the message we pre-write lists the products, sizes and prices. Your name, phone number and delivery address are what you share with us on WhatsApp, along with how you paid (for example "Paid via M-Pesa").</li>
       </ul>

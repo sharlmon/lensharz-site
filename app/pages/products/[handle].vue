@@ -69,11 +69,38 @@ const answers = computed(() => [
   }
 ])
 
+const pageUrl = publicUrl(`/products/${p.handle}`)
+const shareText = computed(() => `${p.title}, ${formatKes(variant.value.price.amount)} at Lensharz`)
+const shareLink = computed(
+  () => `https://wa.me/?text=${encodeURIComponent(`${shareText.value}\n${pageUrl}`)}`
+)
+const restockLink = computed(() =>
+  shopMessageLink(`Hello Lensharz, please tell me when "${p.title}" is back in stock.\n${pageUrl}`)
+)
+const copied = ref(false)
+const copyLink = async () => {
+  try {
+    await navigator.clipboard.writeText(pageUrl)
+    copied.value = true
+    setTimeout(() => (copied.value = false), 2000)
+  } catch {
+    window.prompt('Copy this link', pageUrl)
+  }
+}
+
+// WhatsApp and social apps read these when a link is shared: photo, name and price.
+const ogImage = images.value[0] ? resized(images.value[0].url, 800).replace('f_webp', 'f_jpeg') : publicUrl('/og-default.jpg')
+const description = (p.description ?? '').split('\n')[0]?.slice(0, 160) || `${p.title} at Lensharz, Nairobi.`
 useSeoMeta({
   title: `${p.title} price in Kenya | Lensharz`,
-  description:
-    p.description ?? `${p.title}, ${formatKes(p.price_range.minimum.amount)} at Lensharz, Nairobi.`,
-  ogImage: images.value[0]?.url
+  description,
+  ogTitle: `${p.title} · ${formatKes(p.price_range.minimum.amount)}`,
+  ogDescription: description,
+  ogImage,
+  ogImageAlt: p.title,
+  ogUrl: pageUrl,
+  ogType: 'website',
+  twitterCard: 'summary_large_image'
 })
 </script>
 
@@ -172,7 +199,18 @@ useSeoMeta({
           </div>
         </div>
 
-        <div class="mt-5 grid gap-2.5 sm:grid-cols-2">
+        <div v-if="!variant.available" class="mt-5">
+          <a
+            v-if="restockLink"
+            :href="restockLink"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1f7a4d] px-6 py-3 text-sm font-semibold text-white hover:brightness-110"
+          >
+            <Icon name="bell" class="size-4" /> Tell me when it's back
+          </a>
+        </div>
+        <div v-else class="mt-5 grid gap-2.5 sm:grid-cols-2">
           <button
             type="button"
             :disabled="!variant.available"
@@ -189,6 +227,23 @@ useSeoMeta({
             @click="orderOnWhatsApp"
           >
             <Icon name="whatsapp" class="size-4" /> Order on WhatsApp
+          </button>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center gap-2 text-sm">
+          <a
+            :href="shareLink"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 font-semibold text-ink ring-1 ring-line hover:ring-gold"
+          >
+            <Icon name="share" class="size-4" /> Share on WhatsApp
+          </a>
+          <button
+            type="button"
+            class="inline-flex min-h-10 items-center gap-2 rounded-full px-3 font-semibold text-ink-soft hover:text-ink"
+            @click="copyLink"
+          >
+            <Icon :name="copied ? 'check' : 'link'" class="size-4" /> {{ copied ? 'Link copied' : 'Copy link' }}
           </button>
         </div>
         <p v-if="added" class="mt-3 text-sm text-ink-soft">

@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 // search engines); in the browser the products, prices and stock are then refreshed live from the
 // Hodari catalogue API, which allows this site's address to read the public catalogue.
 const baseURL = process.env.NUXT_APP_BASE_URL ?? '/'
+const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL ?? 'https://sharlmon.github.io/lensharz-site').replace(/\/$/, '')
 const catalogueApi = process.env.NUXT_PUBLIC_CATALOGUE_API ?? 'https://hodaristores.uk'
 
 export default defineNuxtConfig({
@@ -17,7 +18,9 @@ export default defineNuxtConfig({
       catalogueApi,
       // The shop's public WhatsApp number in +254 form, set at build time (repository variable).
       whatsappNumber: process.env.NUXT_PUBLIC_WHATSAPP_NUMBER ?? '',
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL ?? 'https://sharlmon.github.io/lensharz-site'
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL ?? 'https://sharlmon.github.io/lensharz-site',
+      // GoatCounter site code for cookie-free visitor counts; empty means nothing is counted.
+      goatcounter: process.env.NUXT_PUBLIC_GOATCOUNTER ?? ''
     }
   },
   app: {
@@ -29,6 +32,11 @@ export default defineNuxtConfig({
       meta: [
         { name: 'description', content: 'Nappies, wipes and baby essentials, plus skincare and personal care favourites in Nairobi. Prices in KES, order on WhatsApp.' },
         { name: 'color-scheme', content: 'light' },
+        { property: 'og:site_name', content: 'Lensharz' },
+        { property: 'og:title', content: 'Lensharz: baby essentials and beauty in Nairobi' },
+        { property: 'og:description', content: 'Nappies, baby essentials and beauty favourites. Prices in KES, order on WhatsApp.' },
+        { property: 'og:image', content: `${siteUrl}/og-default.jpg` },
+        { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'referrer', content: 'strict-origin-when-cross-origin' },
         { name: 'theme-color', content: '#fbf7f0' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' }
@@ -43,7 +51,7 @@ export default defineNuxtConfig({
       ]
     }
   },
-  nitro: { prerender: { crawlLinks: true, routes: ['/', '/baby', '/beauty', '/about', '/search', '/bag', '/returns', '/privacy'], failOnError: false } },
+  nitro: { prerender: { crawlLinks: true, routes: ['/', '/baby', '/beauty', '/about', '/search', '/bag', '/returns', '/privacy', '/size-guide'], failOnError: false } },
   // Local work: the dev server forwards catalogue calls to the live API (no CORS needed).
   $development: {
     runtimeConfig: { public: { catalogueApi: '' } },

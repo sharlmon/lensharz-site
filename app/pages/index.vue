@@ -51,7 +51,7 @@ const faq = [
   {
     question: 'Which nappy size do I need?',
     answer:
-      "Each product shows the weight range printed on its pack. If you are unsure, send us your baby's weight on WhatsApp and we will suggest a size."
+      "Use our nappy size guide (in the footer and on the Baby page): enter your baby's weight to see the sizes that fit. Still unsure? Send us the weight on WhatsApp."
   }
 ]
 </script>
@@ -126,7 +126,10 @@ const faq = [
     <section v-if="baby?.items.length" class="mx-auto max-w-6xl px-4 pt-9 sm:px-6">
       <div class="flex items-baseline justify-between gap-4">
         <h2 class="text-2xl text-ink sm:text-[1.75rem]">Baby &amp; Kids</h2>
-        <NuxtLink to="/baby" class="shrink-0 text-sm font-semibold text-gold-deep hover:text-ink">See all →</NuxtLink>
+        <div class="flex shrink-0 items-baseline gap-4">
+          <NuxtLink to="/size-guide" class="text-sm font-semibold text-ink underline decoration-gold underline-offset-4">Size guide</NuxtLink>
+          <NuxtLink to="/baby" class="text-sm font-semibold text-gold-deep hover:text-ink">See all →</NuxtLink>
+        </div>
       </div>
       <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <ProductCard v-for="(product, i) in baby.items" :key="product.id" :product="product" :eager="i < 5" />
@@ -143,6 +146,9 @@ const faq = [
         <ProductCard v-for="product in beauty.items" :key="product.id" :product="product" />
       </div>
     </section>
+
+    <ReviewsSection />
+    <SocialSection />
 
     <!-- Visit + questions -->
     <section class="mx-auto mt-12 grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-[1fr_1.4fr] md:gap-10">

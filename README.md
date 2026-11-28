@@ -13,9 +13,16 @@ The website of Lensharz, the baby and beauty shop at Revlon Plaza, 2nd floor, Na
 | --- | --- | --- |
 | `WHATSAPP_NUMBER` | `+2547XXXXXXXX` | The shop's WhatsApp number for orders |
 | `SITE_BASE_PATH` | `/lensharz-site/` | `/` once the custom domain is set |
+| `GOATCOUNTER_CODE` | `lensharz` | Optional: the GoatCounter site code, to count visits without cookies |
 | `SITE_URL` | `https://sharlmon.github.io/lensharz-site` | The public address, used in order messages |
 
 When `lensharz.shop` is ready: add it as the Pages custom domain, set `SITE_BASE_PATH=/` and `SITE_URL=https://lensharz.shop`, and the Hodari catalogue already allows that address.
+
+## Content you can edit
+
+- `app/data/reviews.ts`: real customer reviews, with permission. Empty shows an invitation to send one.
+- `app/data/social.ts`: Instagram post addresses to show on the home page (TikTok updates itself).
+- `app/data/products.ts`: nappy weight ranges and the beauty filters, from the pack text. Add new beauty products here.
 
 ## Local work
 

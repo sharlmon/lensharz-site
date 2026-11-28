@@ -29,6 +29,7 @@ jobs:
           NUXT_APP_BASE_URL: ${{ vars.SITE_BASE_PATH || '/lensharz-site/' }}
           NUXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://sharlmon.github.io/lensharz-site' }}
           NUXT_PUBLIC_WHATSAPP_NUMBER: ${{ vars.WHATSAPP_NUMBER }}
+          NUXT_PUBLIC_GOATCOUNTER: ${{ vars.GOATCOUNTER_CODE }}
         run: pnpm exec nuxt generate
       # GitHub Pages serves 404.html for any address it does not know; 200.html is the app shell,
       # which then shows the right page (for example a product added since the last build).
