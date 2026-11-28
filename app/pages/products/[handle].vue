@@ -15,17 +15,12 @@ const variantId = ref(p.variants.find(v => v.available)?.id ?? p.variants[0]!.id
 const variant = computed(() => p.variants.find(v => v.id === variantId.value)!)
 const showVariants = computed(() => p.variants.length > 1)
 
-// Show the chosen option's own photo. The catalogue does not say which photo belongs to which
-// option, so match on the file name ("Exfoliating face wash" -> lacura-exfoliating-….jpg).
-const photoFor = (title: string) => {
-  const word = title.toLowerCase().match(/[a-z]{5,}/)?.[0]
-  const hits = images.value.flatMap((image, i) => (word && image.url.toLowerCase().includes(word) ? [i] : []))
-  return hits.length === 1 ? hits[0]! : -1
-}
+// Show the chosen option's own photo, when staff have linked one to it.
+const photoFor = (url?: string) => images.value.findIndex(image => image.url === url)
 watch(
   variantId,
   () => {
-    const i = photoFor(variant.value.title)
+    const i = photoFor(variant.value.image_url)
     if (i >= 0) active.value = i
   },
   { immediate: true }
@@ -49,7 +44,7 @@ const addToBag = () => {
     variantId: variant.value.id,
     title: p.title,
     variantTitle: variant.value.title,
-    image: images.value[Math.max(photoFor(variant.value.title), 0)]?.url ?? null,
+    image: variant.value.image_url ?? images.value[0]?.url ?? null,
     price: variant.value.price.amount
   })
   added.value = true

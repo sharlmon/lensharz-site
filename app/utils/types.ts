@@ -1,7 +1,7 @@
 // The parts of the Hodari public catalogue API this site uses (amounts are cents of a shilling).
 export interface Money { amount: number; currency: string }
 export interface Media { url: string; alt?: string | null }
-export interface Variant { id: string; title: string; options: { name: string; value: string }[]; price: Money; available: boolean }
+export interface Variant { id: string; title: string; options: { name: string; value: string }[]; price: Money; available: boolean; image_url?: string }
 export interface ProductCard {
   id: string
   handle: string
