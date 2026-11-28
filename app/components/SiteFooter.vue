@@ -24,7 +24,6 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
       <div>
         <p class="eyebrow text-gold-soft">Help</p>
         <ul class="mt-4 space-y-2 text-sm">
-          <li><NuxtLink to="/delivery" class="hover:text-gold-soft">Delivery and pickup</NuxtLink></li>
           <li><NuxtLink to="/returns" class="hover:text-gold-soft">Returns and refunds</NuxtLink></li>
           <li><NuxtLink to="/privacy" class="hover:text-gold-soft">Privacy</NuxtLink></li>
         </ul>
