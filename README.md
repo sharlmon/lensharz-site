@@ -21,7 +21,7 @@ When `lensharz.shop` is ready: add it as the Pages custom domain, set `SITE_BASE
 ## Content you can edit
 
 - `app/data/reviews.ts`: real customer reviews, with permission. Empty shows an invitation to send one.
-- `app/data/social.ts`: Instagram post addresses to show on the home page (TikTok updates itself).
+- `app/data/social.ts`: the home page videos (own files in `public/videos/`, or TikTok video ids) and Instagram post addresses.
 - `app/data/products.ts`: nappy weight ranges and the beauty filters, from the pack text. Add new beauty products here.
 
 ## Local work

@@ -147,6 +147,7 @@ const faq = [
       </div>
     </section>
 
+    <VideoSection />
     <ReviewsSection />
     <SocialSection />
 
