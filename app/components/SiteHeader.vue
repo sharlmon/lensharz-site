@@ -9,6 +9,7 @@ watch(
 const links = [
   { to: '/baby', label: 'Baby & Kids' },
   { to: '/beauty', label: 'Beauty' },
+  { to: '/videos', label: 'Videos' },
   { to: '/about', label: 'Visit us' }
 ]
 </script>

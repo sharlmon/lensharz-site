@@ -33,6 +33,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
           </li>
           <li><NuxtLink to="/search" class="hover:text-gold-soft">Search</NuxtLink></li>
           <li><NuxtLink to="/size-guide" class="hover:text-gold-soft">Nappy size guide</NuxtLink></li>
+          <li><NuxtLink to="/videos" class="hover:text-gold-soft">Videos</NuxtLink></li>
         </ul>
       </div>
       <div>
