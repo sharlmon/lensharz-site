@@ -12,6 +12,6 @@ useSeoMeta({
     eyebrow="For little ones"
     title="Baby & Kids"
     intro="Nappies in every size, wipes and everyday essentials. Each pack shows its weight range, so you can pick the right size."
-    tone="sage"
+    tone="mint"
   />
 </template>

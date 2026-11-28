@@ -7,7 +7,7 @@ const props = defineProps<{
   eyebrow: string
   title: string
   intro: string
-  tone: 'sage' | 'blush'
+  tone: 'mint' | 'blush'
 }>()
 
 const route = useRoute()
@@ -90,18 +90,18 @@ const setQuery = (patch: Record<string, string | undefined>) =>
   router.replace({ query: { ...route.query, ...patch } })
 
 const toneClasses = computed(() =>
-  props.tone === 'sage' ? 'bg-sage text-sage-deep' : 'bg-blush text-blush-deep'
+  props.tone === 'mint' ? 'bg-mint text-mint-deep' : 'bg-blush text-blush-deep'
 )
 </script>
 
 <template>
   <div>
-    <section :class="['border-b border-line', tone === 'sage' ? 'bg-sage/60' : 'bg-blush/60']">
+    <section :class="['border-b border-line', tone === 'mint' ? 'bg-mint/60' : 'bg-blush/60']">
       <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
         <p
           :class="[
             'eyebrow',
-            tone === 'sage' ? 'text-sage-deep' : 'text-blush-deep'
+            tone === 'mint' ? 'text-mint-deep' : 'text-blush-deep'
           ]"
         >
           {{ eyebrow }}

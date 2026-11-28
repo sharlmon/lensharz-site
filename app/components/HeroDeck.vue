@@ -15,13 +15,13 @@ export interface DeckCard {
   fit: 'cover' | 'pack'
   position?: string
   /** The shop colour of the card's text panel. */
-  tone: 'sage' | 'blush' | 'gold'
+  tone: 'mint' | 'blush' | 'gold'
 }
 
 const props = defineProps<{ cards: DeckCard[] }>()
 
 const TONES = {
-  sage: { panel: 'bg-sage', accent: 'text-sage-deep' },
+  mint: { panel: 'bg-mint', accent: 'text-mint-deep' },
   blush: { panel: 'bg-blush', accent: 'text-blush-deep' },
   gold: { panel: 'bg-gold-soft', accent: 'text-gold-deep' }
 } as const

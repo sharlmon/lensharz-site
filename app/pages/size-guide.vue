@@ -28,7 +28,7 @@ const matching = computed(() => nappies.value.filter(p => matches.value.some(s =
 
 <template>
   <div class="mx-auto max-w-4xl px-4 py-7 sm:px-6 sm:py-9">
-    <p class="eyebrow text-sage-deep">Baby &amp; Kids</p>
+    <p class="eyebrow text-mint-deep">Baby &amp; Kids</p>
     <h1 class="mt-2 text-3xl sm:text-4xl">Nappy size guide</h1>
     <p class="mt-3 max-w-xl leading-7 text-ink-soft">
       Enter your baby's weight. We use the weight ranges printed on the packs we sell.

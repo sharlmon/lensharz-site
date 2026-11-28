@@ -6,14 +6,14 @@ export interface Avatar {
   /** Shown when there is no picture: initials, or an icon name. */
   initials?: string
   icon?: string
-  tone: 'sage' | 'blush' | 'gold'
+  tone: 'mint' | 'blush' | 'gold'
 }
 
 const props = withDefaults(defineProps<{ avatars: Avatar[]; maxVisible?: number }>(), { maxVisible: 5 })
 const visible = computed(() => props.avatars.slice(0, props.maxVisible))
 const extra = computed(() => props.avatars.length - visible.value.length)
 const active = ref<number | null>(null)
-const TONES = { sage: 'bg-sage text-sage-deep', blush: 'bg-blush text-blush-deep', gold: 'bg-gold-soft text-gold-deep' } as const
+const TONES = { mint: 'bg-mint text-mint-deep', blush: 'bg-blush text-blush-deep', gold: 'bg-gold-soft text-gold-deep' } as const
 </script>
 
 <template>

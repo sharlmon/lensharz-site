@@ -74,7 +74,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
           </a>
         </div>
       </div>
-      <div class="rounded-2xl bg-sage p-8 text-center">
+      <div class="rounded-2xl bg-mint p-8 text-center">
         <img
           :src="asset('brands/lensharz-logo-v1-320.webp')"
           alt="Lensharz logo"
@@ -82,7 +82,7 @@ const contact = computed(() => ({ whatsapp_url: contactLink() }))
           height="200"
           class="mx-auto size-40 rounded-full"
         />
-        <p class="mt-6 font-display text-2xl text-sage-deep">Chosen with care in Nairobi</p>
+        <p class="mt-6 font-display text-2xl text-mint-deep">Chosen with care in Nairobi</p>
       </div>
     </div>
     <div class="mt-8"><ShopMap height="h-80 sm:h-[26rem]" /></div>

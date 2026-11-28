@@ -4,14 +4,14 @@
 import type { Avatar } from '~/components/AvatarGroup.vue'
 import { REVIEWS } from '~/data/reviews'
 
-const tones = ['sage', 'blush', 'gold'] as const
+const tones = ['mint', 'blush', 'gold'] as const
 const initials = (name: string) => name.split(/\s+/).slice(0, 2).map(part => part[0]?.toUpperCase()).join('')
 
 const avatars = computed<Avatar[]>(() =>
   REVIEWS.length
     ? REVIEWS.map((review, i) => ({ label: review.name, initials: initials(review.name), src: review.photo ? asset(review.photo) : undefined, tone: tones[i % 3]! }))
     : [
-        { label: 'Nappies and baby care', icon: 'shopping-bag', tone: 'sage' },
+        { label: 'Nappies and baby care', icon: 'shopping-bag', tone: 'mint' },
         { label: 'Beauty favourites', icon: 'star', tone: 'blush' },
         { label: 'Your review here', icon: 'i-lucide-plus', tone: 'gold' }
       ]

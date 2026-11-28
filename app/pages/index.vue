@@ -21,7 +21,7 @@ const lowest = (items?: { price_range: { minimum: { amount: number } } }[]) =>
 const deck = computed<DeckCard[]>(() => [
   {
     to: '/baby',
-    tone: 'sage',
+    tone: 'mint',
     badge: 'For little ones',
     title: 'Baby & Kids',
     accent: 'Nappies in every size',

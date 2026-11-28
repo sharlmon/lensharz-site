@@ -33,7 +33,7 @@ const isBeauty = computed(() => props.product.category?.handle === 'beauty-perso
       >
     </div>
     <div class="flex flex-1 flex-col gap-1 border-t border-line/70 px-3 pb-3 pt-2.5">
-      <p :class="['text-[10px] font-semibold uppercase tracking-[0.14em]', isBeauty ? 'text-blush-deep' : 'text-sage-deep']">
+      <p :class="['text-[10px] font-semibold uppercase tracking-[0.14em]', isBeauty ? 'text-blush-deep' : 'text-mint-deep']">
         {{ isBeauty ? 'Beauty' : 'Baby' }}
       </p>
       <h3 class="line-clamp-2 font-sans text-[13px] font-medium leading-snug text-ink sm:text-sm">{{ product.title }}</h3>

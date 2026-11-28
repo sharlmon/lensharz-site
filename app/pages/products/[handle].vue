@@ -182,7 +182,7 @@ useJsonLd('product', () => {
         <p
           :class="[
             'eyebrow',
-            isBeauty ? 'text-blush-deep' : 'text-sage-deep'
+            isBeauty ? 'text-blush-deep' : 'text-mint-deep'
           ]"
         >
           {{ isBeauty ? 'Beauty and Personal Care' : 'Baby & Kids' }}
@@ -193,11 +193,11 @@ useJsonLd('product', () => {
         </p>
         <p
           class="mt-2 flex items-center gap-2 text-sm"
-          :class="variant.available ? 'text-sage-deep' : 'text-blush-deep'"
+          :class="variant.available ? 'text-mint-deep' : 'text-blush-deep'"
         >
           <span
             class="size-2 rounded-full"
-            :class="variant.available ? 'bg-sage-deep' : 'bg-blush-deep'"
+            :class="variant.available ? 'bg-mint-deep' : 'bg-blush-deep'"
           />
           {{ variant.available ? 'In stock' : 'Sold out' }}
         </p>

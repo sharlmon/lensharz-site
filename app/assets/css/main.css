@@ -4,7 +4,7 @@
 @import '@fontsource-variable/fraunces/opsz-italic.css';
 @import 'leaflet/dist/leaflet.css';
 
-/* Lensharz: warm, soft and trustworthy. Gold from the logo on cream, blush for beauty, sage for baby.
+/* Lensharz: warm, soft and trustworthy. Gold from the logo on cream, soft pink for beauty, mint for baby.
    Text colours are checked against the cream background for at least 4.5:1 contrast. */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
@@ -20,10 +20,10 @@
   --color-gold-deep: #7d5f22;
   --color-gold-soft: #f2e6cc;
 
-  --color-blush: #f6e4de;
-  --color-blush-deep: #9c4f45;
-  --color-sage: #e4ebdf;
-  --color-sage-deep: #4f6648;
+  --color-blush: #fbe3ea;
+  --color-blush-deep: #8c2f50;
+  --color-mint: #d9f1ee;
+  --color-mint-deep: #0f5a5c;
 }
 
 @layer base {
