@@ -9,7 +9,7 @@ const writeLink = computed(() =>
 </script>
 
 <template>
-  <section class="mx-auto mt-12 max-w-6xl px-4 sm:px-6" aria-labelledby="reviews-title">
+  <section id="reviews" class="mx-auto mt-12 max-w-6xl scroll-mt-20 px-4 sm:px-6" aria-labelledby="reviews-title">
     <div class="flex flex-wrap items-baseline justify-between gap-3">
       <h2 id="reviews-title" class="text-2xl sm:text-[1.75rem]">What our customers say</h2>
       <a

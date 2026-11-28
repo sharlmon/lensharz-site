@@ -133,6 +133,7 @@ useJsonLd('page', () => [faqData(faq.value)])
               Shop beauty
             </NuxtLink>
           </div>
+          <HeroReviews />
         </div>
 
         <HeroDeck :cards="deck" />
