@@ -15,6 +15,25 @@ const variantId = ref(p.variants.find(v => v.available)?.id ?? p.variants[0]!.id
 const variant = computed(() => p.variants.find(v => v.id === variantId.value)!)
 const showVariants = computed(() => p.variants.length > 1)
 
+// Show the chosen option's own photo. The catalogue does not say which photo belongs to which
+// option, so match on the file name ("Exfoliating face wash" -> lacura-exfoliating-….jpg).
+const photoFor = (title: string) => {
+  const word = title.toLowerCase().match(/[a-z]{5,}/)?.[0]
+  const hits = images.value.flatMap((image, i) => (word && image.url.toLowerCase().includes(word) ? [i] : []))
+  return hits.length === 1 ? hits[0]! : -1
+}
+watch(
+  variantId,
+  () => {
+    const i = photoFor(variant.value.title)
+    if (i >= 0) active.value = i
+  },
+  { immediate: true }
+)
+
+const optionName = p.variants[0]?.options?.[0]?.name
+const optionLabel = !optionName || optionName === 'Option' ? 'Choose one' : optionName
+
 const { data: related } = await useLiveData(`related-${handle}`, () =>
   searchCatalogue({ category: isLensharzCategory(p.category?.handle) ? p.category.handle : 'baby-kids', limit: 5 })
 )
@@ -30,7 +49,7 @@ const addToBag = () => {
     variantId: variant.value.id,
     title: p.title,
     variantTitle: variant.value.title,
-    image: images.value[0]?.url ?? null,
+    image: images.value[Math.max(photoFor(variant.value.title), 0)]?.url ?? null,
     price: variant.value.price.amount
   })
   added.value = true
@@ -178,7 +197,7 @@ useSeoMeta({
         </p>
 
         <div v-if="showVariants" class="mt-5">
-          <p class="text-sm font-medium text-ink">Size</p>
+          <p class="text-sm font-medium text-ink">{{ optionLabel }}</p>
           <div class="mt-3 flex flex-wrap gap-2">
             <button
               v-for="v in p.variants"
