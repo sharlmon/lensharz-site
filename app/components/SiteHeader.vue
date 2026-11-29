@@ -18,11 +18,11 @@ const links = [
 <template>
   <header class="sticky top-0 z-40 border-b border-line bg-cream/90 backdrop-blur">
     <div class="relative mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:h-16 sm:px-6">
-      <!-- Phones: search and menu on the left, call and bag on the right, so the logo sits evenly between. -->
+      <!-- Phones: call and menu on the left, search and bag on the right, so the logo sits evenly between. -->
       <div class="-ml-2 flex items-center md:hidden">
-        <NuxtLink to="/search" :class="phoneButton" aria-label="Search">
-          <Icon name="i-lucide-search" class="size-5" />
-        </NuxtLink>
+        <a :href="SHOP.phone.href" :class="phoneButton" :aria-label="`Call ${SHOP.phone.display}`">
+          <Icon name="phone" class="size-5" />
+        </a>
         <button
           type="button"
           :class="[phoneButton, 'group']"
@@ -63,14 +63,11 @@ const links = [
       <div class="-mr-2 ml-auto flex items-center md:mr-0 md:gap-1">
         <NuxtLink
           to="/search"
-          class="hidden size-11 place-items-center rounded-full text-ink hover:bg-cream-deep md:grid"
+          :class="phoneButton"
           aria-label="Search"
         >
           <Icon name="i-lucide-search" class="size-5" />
         </NuxtLink>
-        <a :href="SHOP.phone.href" :class="[phoneButton, 'md:hidden']" :aria-label="`Call ${SHOP.phone.display}`">
-          <Icon name="phone" class="size-5" />
-        </a>
         <NuxtLink
           to="/bag"
           class="relative grid size-11 place-items-center rounded-full text-ink hover:bg-cream-deep max-[359px]:size-9"
