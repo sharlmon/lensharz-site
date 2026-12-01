@@ -1,9 +1,8 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'Baby nappies and essentials in Nairobi | Lensharz',
-  description:
-    'Lupilu, Fred & Flo and Little Angels nappies in every size, baby wipes and essentials in Nairobi, with prices in KES.'
-})
+usePageSeo(
+  'Baby nappies and essentials in Nairobi | Lensharz',
+  'Lupilu, Fred & Flo and Little Angels nappies in every size, baby wipes and essentials in Nairobi, with prices in KES.'
+)
 </script>
 
 <template>

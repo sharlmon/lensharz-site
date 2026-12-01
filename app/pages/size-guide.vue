@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { NAPPY_SIZES, nappySize } from '~/data/products'
 
-useSeoMeta({
-  title: 'Nappy size guide by baby weight | Lensharz',
-  description: "Enter your baby's weight and see which nappy sizes fit, using the weight ranges printed on the Lupilu, Fred & Flo and Little Angels packs."
-})
+usePageSeo(
+  'Nappy size guide by baby weight | Lensharz',
+  "Enter your baby's weight and see which nappy sizes fit, using the weight ranges printed on the Lupilu, Fred & Flo and Little Angels packs."
+)
 
 const answers = NAPPY_SIZES.map(s => ({
   question: `What weight is size ${s.size} nappy for?`,

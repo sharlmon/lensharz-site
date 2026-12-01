@@ -12,6 +12,8 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
   css: ['~/assets/css/main.css'],
+  // Pages are served as folders: link straight to the slash address, with no redirect on the way.
+  experimental: { defaults: { nuxtLink: { trailingSlash: 'append' } } },
   vite: { plugins: [tailwindcss()] },
   runtimeConfig: {
     public: {

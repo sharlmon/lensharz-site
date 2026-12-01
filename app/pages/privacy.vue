@@ -1,10 +1,10 @@
 <script setup lang="ts">
 const counting = Boolean(useRuntimeConfig().public.goatcounter)
 
-useSeoMeta({
-  title: 'Privacy | Lensharz',
-  description: 'What information the Lensharz website and team collect, why, who sees it, how long it is kept and your rights under the Kenya Data Protection Act, 2019.'
-})
+usePageSeo(
+  'Privacy | Lensharz',
+  'What information the Lensharz website and team collect, why, who sees it, how long it is kept and your rights under the Kenya Data Protection Act, 2019.'
+)
 </script>
 
 <template>

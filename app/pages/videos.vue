@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { TIKTOK_HANDLE, VIDEOS } from '~/data/social'
 
-useSeoMeta({
-  title: 'Videos from our Nairobi baby and beauty shop | Lensharz',
-  description: 'Watch Lensharz: orders being packed, nappies in stock and skincare routines from the shop at Revlon Plaza, Nairobi.'
-})
+usePageSeo(
+  'Videos from our Nairobi baby and beauty shop | Lensharz',
+  'Watch Lensharz: orders being packed, nappies in stock and skincare routines from the shop at Revlon Plaza, Nairobi.'
+)
 const site = useSiteUrl()
 const config = useRuntimeConfig()
 const origin = new URL(site).origin

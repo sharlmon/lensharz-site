@@ -79,7 +79,12 @@ const products = computed(() =>
 )
 const site = useSiteUrl()
 const path = props.category === 'baby-kids' ? '/baby' : '/beauty'
-useJsonLd('page', () => [breadcrumbData(site, [[props.title, path]]), itemListData(site, loaded.value)])
+const faq = computed(() => categoryFaq(props.category, loaded.value))
+useJsonLd('page', () => [
+  breadcrumbData(site, [[props.title, path]]),
+  itemListData(site, loaded.value),
+  ...(faq.value.length ? [faqData(faq.value)] : [])
+])
 
 const chip = (active: boolean) => [
   'shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ring-1 transition',
@@ -215,6 +220,11 @@ const toneClasses = computed(() =>
           {{ loadingMore ? 'Loading…' : 'Show more' }}
         </button>
       </div>
+
+      <section v-if="faq.length" class="mx-auto mt-12 max-w-3xl">
+        <h2 class="text-2xl text-ink">Questions</h2>
+        <div class="mt-3"><FaqAccordion :items="faq" /></div>
+      </section>
     </div>
   </div>
 </template>

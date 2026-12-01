@@ -104,9 +104,11 @@ const copyLink = async () => {
 
 // WhatsApp and social apps read these when a link is shared: photo, name and price.
 const ogImage = images.value[0] ? resized(images.value[0].url, 800).replace('f_webp', 'f_jpeg') : publicUrl('/og-default.jpg')
-const description = (p.description ?? '').split('\n')[0]?.slice(0, 160) || `${p.title} at Lensharz, Nairobi.`
+const { minimum, maximum } = p.price_range
+const priceText = `${minimum.amount === maximum.amount ? '' : 'from '}${formatKes(minimum.amount)}`
+const description = productDescription(p.title, priceText, p.description)
 useSeoMeta({
-  title: pageTitle(`${p.title} price in Kenya`),
+  title: productTitle(p.title),
   description,
   ogTitle: `${p.title} · ${formatKes(p.price_range.minimum.amount)}`,
   ogDescription: description,

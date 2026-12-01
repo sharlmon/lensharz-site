@@ -8,6 +8,18 @@ const BRANDS = ['Lupilu', 'Fred & Flo', 'Little Angels', 'Face Facts', 'Bonnyhil
 /** "Title | Lensharz", dropping the shop name when it would be cut off in search results. */
 export const pageTitle = (title: string) => (title.length <= 49 ? `${title} | ${SITE_NAME}` : title)
 
+/** "<product> price in Kenya", or the product's own name when that would be cut off. */
+export const productTitle = (title: string) => {
+  const long = `${title} price in Kenya`
+  return long.length <= 60 ? pageTitle(long) : pageTitle(title)
+}
+
+/** What a shopper wants first (price, shop, how to order), then the catalogue's own words. */
+export const productDescription = (title: string, price: string, about?: string | null) => {
+  const text = `${title}: ${price} at Lensharz, Nairobi. Order on WhatsApp. ${(about ?? '').split('\n')[0]}`.trim()
+  return text.length <= 160 ? text : `${text.slice(0, 157).replace(/\s+\S*$/, '')}…`
+}
+
 /** Pages are served as folders, so their one true address ends with a slash. */
 export const withSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`)
 
@@ -89,7 +101,16 @@ export const productData = (site: string, p: ProductDetail) => {
     priceCurrency: 'KES',
     availability: `https://schema.org/${v.available ? 'InStock' : 'OutOfStock'}`,
     ...(p.condition === 'new' ? { itemCondition: 'https://schema.org/NewCondition' } : {}),
-    seller: { '@id': `${site}/#store` }
+    seller: { '@id': `${site}/#store` },
+    // Unopened, sealed items: 7 days, the buyer pays the return delivery (see /returns/).
+    hasMerchantReturnPolicy: {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: 'KE',
+      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+      merchantReturnDays: 7,
+      returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+      merchantReturnLink: `${site}/returns/`
+    }
   }))
   return {
     '@type': 'Product',

@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import type { DeckCard } from '~/components/HeroDeck.vue'
 
-useSeoMeta({
-  title: 'Nappies, baby essentials & beauty in Nairobi | Lensharz',
-  description:
-    'Nappies, wipes and baby essentials, plus skincare and personal care favourites. Prices in KES, order on WhatsApp, visit us at Revlon Plaza, Nairobi.'
-})
+usePageSeo(
+  'Nappies, baby essentials & beauty in Nairobi | Lensharz',
+  'Nappies, wipes and baby essentials, plus skincare and personal care favourites. Prices in KES, order on WhatsApp, visit us at Revlon Plaza, Nairobi.'
+)
 
 const [{ data: baby }, { data: beauty }] = await Promise.all([
   useLiveData('home-baby', () => searchCatalogue({ category: 'baby-kids', limit: 10 })),

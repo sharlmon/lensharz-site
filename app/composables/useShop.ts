@@ -41,7 +41,7 @@ export const orderLink = async (items: { handle: string; variantId: string; quan
     total += variant.price.amount * item.quantity
     const size = variant.title !== 'Default' ? ` (${variant.title})` : ''
     lines.push(`- ${item.quantity} x ${product.title}${size}: ${formatKes(variant.price.amount * item.quantity)}`)
-    lines.push(`  ${site}/products/${product.handle}`)
+    lines.push(`  ${site}/products/${product.handle}/`)
   }
   const link = whatsappLink(
     ['Hello Lensharz, I would like to order:', ...lines, `Total: ${formatKes(total)}`, 'Please confirm delivery and payment.'].join('\n')

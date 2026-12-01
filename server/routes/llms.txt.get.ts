@@ -1,3 +1,5 @@
+import { NAPPY_SIZES } from '../../app/data/products'
+
 // A plain summary of the shop for AI assistants (https://llmstxt.org), rebuilt with the site.
 export default defineEventHandler(async event => {
   const config = useRuntimeConfig(event).public
@@ -25,6 +27,12 @@ export default defineEventHandler(async event => {
 - TikTok: https://www.tiktok.com/@lenshazbeautyproducts
 
 Prices and stock below are as of ${new Date().toISOString().slice(0, 10)}; each product page shows the current ones.
+
+## Key facts
+
+- Nappy sizes by baby weight (as printed on the packs): ${NAPPY_SIZES.map(s => `size ${s.size}: ${s.label}`).join('; ')}
+- Products are sold in their original, sealed packs; baby items are never second-hand.
+- Returns: report damaged, expired or wrong items within 48 hours for a replacement or refund. Unopened, sealed items can be returned within 7 days (buyer pays return delivery).
 
 ## Baby and kids
 

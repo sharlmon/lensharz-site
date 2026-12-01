@@ -1,9 +1,8 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'Visit Lensharz at Revlon Plaza, Nairobi',
-  description:
-    'Lensharz baby and beauty shop, Revlon Plaza, 2nd floor, Shop No. 2, Nairobi. Message us on WhatsApp to check stock or order for delivery.'
-})
+usePageSeo(
+  'Visit Lensharz at Revlon Plaza, Nairobi',
+  'Lensharz baby and beauty shop, Revlon Plaza, 2nd floor, Shop No. 2, Nairobi. Message us on WhatsApp to check stock or order for delivery.'
+)
 const site = useSiteUrl()
 useJsonLd('page', () => [breadcrumbData(site, [['Visit us', '/about']])])
 const contact = computed(() => ({ whatsapp_url: contactLink() }))

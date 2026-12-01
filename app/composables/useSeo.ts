@@ -12,5 +12,9 @@ export const useJsonLd = (key: string, nodes: () => object[]) => {
   })
 }
 
+/** A page's title and description, for search results and for link previews. */
+export const usePageSeo = (title: string, description: string) =>
+  useSeoMeta({ title, description, ogTitle: title, ogDescription: description, twitterCard: 'summary_large_image' })
+
 /** The site's public address without a trailing slash. */
 export const useSiteUrl = () => String(useRuntimeConfig().public.siteUrl).replace(/\/$/, '')

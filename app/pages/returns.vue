@@ -1,8 +1,8 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'Returns and refunds | Lensharz',
-  description: 'What Lensharz does if a product is faulty, damaged or not as described, when you can return a sealed product, and how refunds work.'
-})
+usePageSeo(
+  'Returns and refunds | Lensharz',
+  'What Lensharz does if a product is faulty, damaged or not as described, when you can return a sealed product, and how refunds work.'
+)
 </script>
 
 <template>

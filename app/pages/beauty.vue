@@ -1,9 +1,8 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'Face washes and beauty care in Nairobi | Lensharz',
-  description:
-    'Face washes, cleansers and personal care favourites in Nairobi, with prices in KES. Ask us on WhatsApp for ingredients or expiry dates.'
-})
+usePageSeo(
+  'Face washes and beauty care in Nairobi | Lensharz',
+  'Face washes, cleansers and personal care favourites in Nairobi, with prices in KES. Ask us on WhatsApp for ingredients or expiry dates.'
+)
 </script>
 
 <template>
