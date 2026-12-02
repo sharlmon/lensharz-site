@@ -42,7 +42,7 @@ const links = [
         aria-label="Lensharz home"
       >
         <img
-          :src="asset('icon-192.png')"
+          :src="asset('icon-96.webp')"
           alt=""
           width="44"
           height="44"

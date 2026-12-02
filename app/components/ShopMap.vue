@@ -8,6 +8,9 @@ const props = withDefaults(defineProps<{ height?: string; zoom?: number; still?:
   zoom: 17,
   still: 'map-revlon-plaza-z17.webp'
 })
+// Smaller copies of the two still pictures, so phones download less.
+const STILL_SIZES: Record<string, number[]> = { 'map-revlon-plaza-z16.webp': [600, 900], 'map-revlon-plaza-z17.webp': [700, 1400] }
+const stillSet = computed(() => STILL_SIZES[props.still]?.map(w => `${asset(props.still.replace('.webp', `-${w}.webp`))} ${w}w`).join(', '))
 // The live map only replaces the still picture once its first tiles have arrived.
 const live = ref(false)
 const el = ref<HTMLElement | null>(null)
@@ -59,6 +62,9 @@ onBeforeUnmount(() => map?.remove())
     <div v-show="!live" class="absolute inset-0">
       <img
         :src="asset(still)"
+        :srcset="stillSet"
+        sizes="(min-width: 1024px) 600px, 100vw"
+        loading="lazy"
         alt="Map of Nairobi CBD with Revlon Plaza on Tubman Road in the centre"
         class="size-full object-cover object-center"
         decoding="async"

@@ -59,6 +59,8 @@ const isBig = (index: number) => props.layout === 'feature' && index === 0
         >
           <img
             :src="asset(`videos/${item.cover}`)"
+            :srcset="coverSet(asset(`videos/${item.cover}`))"
+            :sizes="isBig(i) ? '(min-width: 640px) 50vw, 100vw' : '(min-width: 640px) 20vw, 58vw'"
             alt=""
             width="720"
             height="900"

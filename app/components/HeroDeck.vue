@@ -89,14 +89,25 @@ const focusOut = (e: FocusEvent) => {
           <img
             v-if="card.fit === 'pack'"
             :src="resized(card.image, 480)"
-            :srcset="srcset(card.image, 480)"
+            :srcset="widthset(card.image, [320, 480, 640, 960])"
+            sizes="(min-width: 640px) 300px, 62vw"
             alt=""
             width="480"
             height="480"
             :fetchpriority="i === 0 ? 'high' : 'auto'"
             class="absolute inset-0 size-full object-contain px-4 pb-3 pt-12"
           />
-          <img v-else :src="card.image" alt="" width="720" height="900" class="absolute inset-0 size-full object-cover" :style="{ objectPosition: card.position }" />
+          <img
+            v-else
+            :src="card.image"
+            :srcset="coverSet(card.image)"
+            sizes="(min-width: 640px) 300px, 62vw"
+            alt=""
+            width="720"
+            height="900"
+            class="absolute inset-0 size-full object-cover"
+            :style="{ objectPosition: card.position }"
+          />
           <span :class="['absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold text-white ring-2 ring-white', TONES[card.tone].badge]">{{ card.badge }}</span>
         </div>
 

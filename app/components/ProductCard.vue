@@ -18,7 +18,8 @@ const isBeauty = computed(() => props.product.category?.handle === 'beauty-perso
       <img
         v-if="product.thumbnail"
         :src="resized(product.thumbnail.url, 320)"
-        :srcset="srcset(product.thumbnail.url, 320)"
+        :srcset="widthset(product.thumbnail.url, [240, 360, 480, 640])"
+        sizes="(min-width: 1024px) 230px, (min-width: 640px) 31vw, 45vw"
         :alt="product.thumbnail.alt ?? product.title"
         width="320"
         height="320"
